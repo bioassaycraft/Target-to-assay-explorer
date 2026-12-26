@@ -1,21 +1,33 @@
-Explorer.html [] 18 152.59999999997672
-1440 0 1440
-1440 1 1440
-1440 2 1440
-1440 3 1440
-390 0 390
-390 1 390
-390 2 390
-390 3 390
-rows 2 822.0999999999767
-http://127.0.0.1:8787/ [] 18 89.90000000002328
-1440 0 1440
-1440 1 1440
-1440 2 1440
-1440 3 1440
-390 0 390
-390 1 390
-390 2 390
-390 3 390
-rows 18 3461.1999999999534
-FDA 6
+CD20×CD3 [ 'epcoritamab', 'glofitamab', 'mosunetuzumab', 'odronextamab' ]
+CD19×CD3 [ 'blinatumomab' ]
+BCMA×CD3 [ 'elranatamab', 'teclistamab' ]
+CD20×CD3×CD28 []
+fixed checks passed
+200 / 200
+403 / 403
+403 / 403
+400 / 400
+404 / 404
+404 / 404
+403 / 403
+fda 9 ['Product Quality Review(s)', 'Multi-Discipline Review', 'Proprietary Name Review(s)', 'Other Review(s)']
+12 [{'page': 32, 'section': '10. Strength/Potency:', 'line': '10. Strength/Potency:'}]
+ema 14 ['lunsumio epar public assessment report en.pdf', 'lunsumio epar medicine overview en.pdf', 'lunsumio epar risk management plan en.pdf', 'lunsumio epar product information en.pdf']
+51 [{'page': 14, 'section': '2.4.     Quality aspects', 'line': '2.4.     Quality aspects'}]
+initial 4 []
+1366 8
+1920 9
+390 8
+initial 4 []
+1366 8
+1920 9
+390 8
+PDF 32 ↗ 10. Strength/Potency:
+10. Strength/Potency:
+
+PDF 32 ↗ 10. Strength/Potency:
+ii. Type of potency assay: VEGF binding ELISA
+[]
+../rc1 [168, 56, 40, 80, 40] 2
+. [136, 44, 52, 44, 92] 8
+filter ms [4, 5, 4, 3, 5, 7, 6, 6, 4, 5]

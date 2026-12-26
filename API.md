@@ -1,11 +1,9 @@
-# 同源 API
-GET api/{kind}?q=URL编码后的公开值。前三项接受 1 至 3 个用 × 分隔的符号，每个最多 20 位。fda 接受药物名。拒绝非 GET 与浏览器跨站请求，不开放跨域响应头。400 参数异常，403 来源或方法拒绝，404 路由不匹配，429 并发已满，502 上游错误或无法消歧。上游未找到也可能返回 502，不能解读为无药物。
+# RC2 同源 API
+GET api/{kind}?q=经 URL 编码的参数。客户端不提供任意 PDF URL。
+- drugs 接受 1–3 个由 × 连接的基因符号。按实体分别请求 Open Targets，CD3 保留复合物，CLDN18.2 不回退到全基因。返回 drugs、sources、checks、status 与 ambiguous。界面合并静态资料。未知组合不能解释为无同类药物。
+- bio 查询 reviewed 人源 UniProt 主符号。papers 请求 Europe PMC 前 15 条题名摘要结果。别名规范化后可能漏查仅使用俗名的文献。
+- fda 示例 mosunetuzumab~761263~0。成分名称、可空 BLA 数字及从零计页，每页 20 申请。保留返回的 submissions 和全部带 URL 文件。每页自动尝试展开前三个 TOC.html，其他从原目录核对。未覆盖所有历史模板及申请类型。HTTP 404 按未匹配处理。
+- ema 示例 lunsumio。按已整理商品名映射 EPAR 路径，提取页面英文 PDF。路径无效时回到官方搜索。非全库索引。
+- pdf 接收目录返回的临时 UUID，进程最多缓存 5000 个。PDF 上限 32 MB，下载超时 22 秒，解析超时 18 秒。仅解析文本层，物理页码从 1 开始，带点线目录排除。缺失、扫描件或超限请核读原文。
 
-|kind|HTTPS 出口|返回和限制|
-|---|---|---|
-|drugs|api.platform.opentargets.org POST GraphQL|drugs、sources、status。合并内置目录，阶段按药物最高阶段。非全量。|
-|bio|rest.uniprot.org GET|人源 reviewed 基因主名唯一匹配，功能、定位和组织注释按可用性展示。|
-|papers|www.ebi.ac.uk GET Europe PMC|题名摘要交集，最多 15 条。|
-|fda|api.fda.gov GET drugsfda|活性成分查询，最多 8 申请，每项前 12 文件，优先 Review/Approval Package，非全文 CMC 识别。|
-
-药物总超时 25 秒，其他单请求 16 秒。浏览器外链另需允许 www.accessdata.fda.gov、www.ema.europa.eu、platform.opentargets.org、www.uniprot.org、europepmc.org、clinicaltrials.gov。EMA 为部分已知 EPAR 和官方搜索链接，无自动全文采集。
+仅 GET，不开放跨域，跨站请求拒绝。400 参数错误，403 方法或来源拒绝，404 未知路由，429 并发超过 16，502 上游或解析失败。未实现细分全部错误。静态资料源见 src/catalog.js 和 src/evidence.js。

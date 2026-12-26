@@ -230,7 +230,7 @@ export async function searchOnline(
   const byId = new Map();
   const hasCd20 = targets.some((target) => target.id === "MS4A1");
   const curatedCatalog = hasCd20 ? sampleCatalog : catalog;
-  const official = resolvedTargets && hasCd20 ? regulatoryCd3Cd20 : [];
+  const official = hasCd20 ? regulatoryCd3Cd20 : [];
   const sources = [...curatedCatalog.sources, ...official.map(({ source }) => source)];
   for (const [index, response] of responses.entries()) {
     if (response.status !== "fulfilled") {

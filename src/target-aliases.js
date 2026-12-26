@@ -7,6 +7,7 @@ export const targetNameKey = (value) =>
     .toLowerCase();
 const aliases = new Map([
   ["cd20", "MS4A1"],
+  ["her2","ERBB2"],["her-2","ERBB2"],["cd8α","CD8A"],["cd8-alpha","CD8A"],["claudin18.2","CLDN18.2"],["pdl1","CD274"],
   ["cd123", "IL3RA"],
   ["pd-l1", "CD274"],
   ["pd-1", "PDCD1"],

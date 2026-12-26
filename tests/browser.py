@@ -1,29 +1,35 @@
-import os
+import os,time
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROME'),args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=os.getenv('CHROME'))
  t=b.new_page()
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  for url in [Path('Explorer.html').resolve().as_uri(),'http://127.0.0.1:8787/']:
   t.goto(url)
-  print(url,errors,t.locator('article').count(),t.evaluate('performance.now()'),flush=True)
-  for w in [1440,390]:
-   t.set_viewport_size({'width':w,'height':860})
+  print('initial',t.locator('.panel > button').count(),errors,flush=True)
+  assert t.locator('.panel > button').count()==4
+  for w,h in [(1366,768),(1920,1080),(390,844)]:
+   t.set_viewport_size({'width':w,'height':h})
+   t.fill('#q','CD20')
+   t.click('form button')
    for i in range(4):
-    t.locator('nav button').nth(i).click(timeout=2500)
-    print(w,i,t.evaluate('document.documentElement.scrollWidth'),flush=True)
-    if i==0:t.screenshot(path='/tmp/s%d.png'%w)
-  t.fill('#q','CD20×CD3' if url.startswith('file') else 'CD20')
-  t.click('form button')
-  t.wait_for_selector('article',timeout=35000)
-  print('rows',t.locator('article').count(),t.evaluate('performance.now()'),flush=True)
-  if url.startswith('http'):
-   for i,selector in [(1,'.sheet'),(2,'.sheet'),(3,'[data-i]')]:
     t.locator('nav button').nth(i).click()
-    t.wait_for_selector(selector,timeout=25000)
-   t.locator('article').filter(has_text='rituximab').first.locator('button').click(timeout=3000)
-   t.wait_for_selector('details',timeout=20000)
-   print('FDA',t.locator('details').count())
- assert not errors,errors
+    assert t.evaluate('document.documentElement.scrollWidth')<=w
+    if i==0:
+     print(w,t.evaluate('[...document.querySelectorAll(".panel > button")].filter(x=>x.getBoundingClientRect().bottom<=innerHeight).length'),flush=True)
+     t.screenshot(path='/tmp/window%d.png'%w)
+   t.locator('nav button').first.click()
+  if url.startswith('http'):
+   t.set_viewport_size({'width':1366,'height':768})
+   t.wait_for_selector('text=已合并数据库候选',timeout=35000)
+   t.fill('#find','mosun')
+   t.click('#reg')
+   t.wait_for_selector('.eu .doc',timeout=30000)
+   t.wait_for_selector('.us .doc .doc',timeout=30000)
+   t.locator('.us .doc .doc button').first.click()
+   t.wait_for_selector('.hits',timeout=40000)
+   print(t.locator('.hits').first.inner_text()[:130])
+ print(errors)
+ assert not errors
