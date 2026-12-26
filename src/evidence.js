@@ -1,6 +1,37 @@
 import { sampleCatalog, regulatoryCd3Cd20 } from "./catalog.js";
 import { canonicalTargetKey } from "./target-aliases.js";
 export const core = (x) => x.toLowerCase().replace(/mab-[a-z]{4}$/, "mab");
+export function mergeRecords(records) {
+  const groups = new Map();
+  for (const d of [...records].sort((a, b) =>
+    JSON.stringify(a).localeCompare(JSON.stringify(b)),
+  )) {
+    const id = d.id || d.sourceId;
+    const g = groups.get(id) || { ...d, records: [] };
+    g.records.push(d);
+    groups.set(id, g);
+  }
+  return [...groups.values()].map((g) => {
+    const union = (k) =>
+      [...new Set(g.records.flatMap((r) => r[k] || []))].sort();
+    return {
+      ...g,
+      targetIds: union("targetIds"),
+      mechanisms: union("mechanisms"),
+      targetEvidence: union("targetEvidence"),
+      sourceIds: union("sourceId"),
+    };
+  });
+}
+const tce = new Set([
+  "mosunetuzumab",
+  "glofitamab",
+  "blinatumomab",
+  "epcoritamab",
+  "odronextamab",
+  "teclistamab",
+  "elranatamab",
+]);
 export function collect(term, remote = {}) {
   const wanted = term.split("×").map(canonicalTargetKey);
   const extra = ["tecvayli", "elrexfio"].map((slug, i) => ({
@@ -31,7 +62,9 @@ export function collect(term, remote = {}) {
   for (const d of [
     ...sampleCatalog.drugs,
     ...pairs.map((x) => x.drug),
-    ...(remote.drugs || []),
+    ...mergeRecords(
+      (remote.drugs || []).filter((x) => x.sourceId?.startsWith("ot-")),
+    ),
   ]) {
     const ids = d.targetIds.map(canonicalTargetKey),
       count = wanted.filter((x) => ids.includes(x)).length;
@@ -43,12 +76,21 @@ export function collect(term, remote = {}) {
     if (rows.has(key) && trusted) continue;
     if (rows.has(key) && !trusted && rows.get(key).trusted) {
       rows.get(key).additional = s;
+      (rows.get(key).linked ||= []).push(d);
       continue;
     }
     const tags = trusted
-      ? ids.includes("cd3")
+      ? tce.has(key)
         ? ["BsAb", "TCE"]
-        : ["mAb"]
+        : [
+              "rituximab",
+              "obinutuzumab",
+              "ofatumumab",
+              "ocrelizumab",
+              "ublituximab",
+            ].includes(key)
+          ? ["mAb"]
+          : ["待核实"]
       : [d.molecularFormat || "待核实"];
     if (!trusted && /\bantibody.drug conjugate\b/i.test(d.mechanisms.join(" ")))
       tags.push("ADC");

@@ -42,3 +42,13 @@ assert.equal(
   "待核实",
 );
 console.log("fixed checks passed");
+const separate = ["EGFR", "ERBB2"].map((x) => ({
+  ...synthetic.drugs[0],
+  targetIds: [x],
+  mechanisms: [x],
+}));
+const evaluate = (drugs) => collect("EGFR×ERBB2", { drugs });
+assert.deepEqual(evaluate(separate), evaluate([...separate].reverse()));
+assert.deepEqual(evaluate(separate)[0].targetIds, ["EGFR", "ERBB2"]);
+assert.equal(evaluate(separate)[0].match, "待核实");
+assert.equal(evaluate(separate)[0].records.length, 2);

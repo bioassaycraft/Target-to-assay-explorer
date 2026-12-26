@@ -1,4 +1,6 @@
-# Target-to-Assay Explorer · 1.0 RC3
+# Target-to-Assay Explorer · RC4 界面原型
+
+Explorer.html 默认 A 全宽对照，Explorer-B.html 默认 B 联读。两者均可随时切换。桌面 B 用滑杆调节详情宽度，窄屏点选后展开。Esc 关闭。以下联网说明沿用 RC3。当前阶段等待布局确认，尚未整合本地 PDF 及独立盲测。
 
 在 GitHub 打开 Explorer.html，点击 Download raw file，将文件保存到本地后用新版 Chrome 或 Edge 打开。运行只需要这一份文件和网络，无需安装或配置服务。GitHub 代码预览和聊天附件预览无法代替本地浏览器。
 

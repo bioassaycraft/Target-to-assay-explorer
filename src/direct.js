@@ -1,23 +1,34 @@
-import {searchOnline} from './online.js'
-import {canonicalAlias,targetSearchAliases} from './target-aliases.js'
-const enc=encodeURIComponent
-const doc=(url,type)=>({url:url.replace(/^http:/,'https:'),type})
-export async function query(kind,q,signal){
- const direct=(url,opts={})=>fetch(url,{...opts,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])})
-async function json(url) {
-  const r = await direct(url, {
-    signal: AbortSignal.timeout(16000),
-    redirect: "error",
-  });
-  if (!r.ok) throw Error(String(r.status));
-  return r.json();
-}
+import { searchOnline } from "./online.js";
+import { canonicalAlias, targetSearchAliases } from "./target-aliases.js";
+const enc = encodeURIComponent;
+const doc = (url, type) => ({ url: url.replace(/^http:/, "https:"), type });
+export async function query(kind, q, signal) {
+  const direct = (url, opts = {}) =>
+    fetch(url, {
+      ...opts,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+    });
+  async function json(url) {
+    const r = await direct(url, {
+      signal: AbortSignal.timeout(16000),
+      redirect: "error",
+    });
+    if (!r.ok) throw Error(String(r.status));
+    return r.json();
+  }
 
   const names = q.split("×").map((x) => canonicalAlias(x).toUpperCase());
   if (kind === "drugs") {
     if (names.includes("CLDN18.2")) throw Error("isoform");
     const answers = await Promise.allSettled(
-      names.map((targets) => searchOnline({ targets, includeClinical: true },{fetcher:direct,signal})),
+      names.map((targets) =>
+        searchOnline(
+          { targets, includeClinical: true },
+          { fetcher: direct, signal },
+        ),
+      ),
     );
     const good = answers
       .filter((a) => a.status === "fulfilled")
@@ -30,6 +41,14 @@ async function json(url) {
           id: x.id,
         })) || [],
     );
+    if (
+      !ambiguous.length &&
+      answers.some((x) => x.status === "rejected") &&
+      !good.some((x) =>
+        x.openTargetsChecks.some((y) => y.state?.startsWith("success")),
+      )
+    )
+      throw Error("offline");
     if (!good.length && !ambiguous.length) throw answers[0].reason;
     const r = {
       drugs: good.flatMap((v) => v.drugs),
@@ -105,7 +124,8 @@ async function json(url) {
                   '(TITLE_ABS:"' +
                   n +
                   '" OR TITLE_ABS:"' +
-                  (targetSearchAliases(n).find(x=>x!==n.toLowerCase())||n) +
+                  (targetSearchAliases(n).find((x) => x !== n.toLowerCase()) ||
+                    n) +
                   '")',
               )
               .join(" AND "),
@@ -148,5 +168,5 @@ async function json(url) {
       }))
       .sort((a, b) => a.label.localeCompare(b.label)),
   }));
-return {rows,total:data.meta.results.total}
+  return { rows, total: data.meta.results.total };
 }

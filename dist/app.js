@@ -881,7 +881,12 @@
   var enc = encodeURIComponent;
   var doc = (url, type) => ({ url: url.replace(/^http:/, "https:"), type });
   async function query(kind, q, signal) {
-    const direct = (url, opts = {}) => fetch(url, { ...opts, credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.any([signal, AbortSignal.timeout(3e4)]) });
+    const direct = (url, opts = {}) => fetch(url, {
+      ...opts,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(3e4)])
+    });
     async function json(url) {
       const r = await direct(url, {
         signal: AbortSignal.timeout(16e3),
@@ -894,7 +899,12 @@
     if (kind === "drugs") {
       if (names.includes("CLDN18.2")) throw Error("isoform");
       const answers = await Promise.allSettled(
-        names.map((targets2) => searchOnline({ targets: targets2, includeClinical: true }, { fetcher: direct, signal }))
+        names.map(
+          (targets2) => searchOnline(
+            { targets: targets2, includeClinical: true },
+            { fetcher: direct, signal }
+          )
+        )
       );
       const good = answers.filter((a) => a.status === "fulfilled").map((a) => a.value);
       const ambiguous = answers.flatMap(
@@ -904,6 +914,10 @@
           id: x.id
         })) || []
       );
+      if (!ambiguous.length && answers.some((x) => x.status === "rejected") && !good.some(
+        (x) => x.openTargetsChecks.some((y) => y.state?.startsWith("success"))
+      ))
+        throw Error("offline");
       if (!good.length && !ambiguous.length) throw answers[0].reason;
       const r = {
         drugs: good.flatMap((v) => v.drugs),
@@ -996,6 +1010,36 @@
 
   // src/evidence.js
   var core = (x) => x.toLowerCase().replace(/mab-[a-z]{4}$/, "mab");
+  function mergeRecords(records) {
+    const groups = /* @__PURE__ */ new Map();
+    for (const d of [...records].sort(
+      (a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))
+    )) {
+      const id = d.id || d.sourceId;
+      const g = groups.get(id) || { ...d, records: [] };
+      g.records.push(d);
+      groups.set(id, g);
+    }
+    return [...groups.values()].map((g) => {
+      const union = (k) => [...new Set(g.records.flatMap((r) => r[k] || []))].sort();
+      return {
+        ...g,
+        targetIds: union("targetIds"),
+        mechanisms: union("mechanisms"),
+        targetEvidence: union("targetEvidence"),
+        sourceIds: union("sourceId")
+      };
+    });
+  }
+  var tce = /* @__PURE__ */ new Set([
+    "mosunetuzumab",
+    "glofitamab",
+    "blinatumomab",
+    "epcoritamab",
+    "odronextamab",
+    "teclistamab",
+    "elranatamab"
+  ]);
   function collect(term2, remote = {}) {
     const wanted = term2.split("\xD7").map(canonicalTargetKey);
     const extra = ["tecvayli", "elrexfio"].map((slug, i) => ({
@@ -1023,7 +1067,9 @@
     for (const d of [
       ...sampleCatalog.drugs,
       ...pairs.map((x) => x.drug),
-      ...remote.drugs || []
+      ...mergeRecords(
+        (remote.drugs || []).filter((x) => x.sourceId?.startsWith("ot-"))
+      )
     ]) {
       const ids = d.targetIds.map(canonicalTargetKey), count = wanted.filter((x) => ids.includes(x)).length;
       if (!count) continue;
@@ -1032,9 +1078,16 @@
       if (rows2.has(key) && trusted) continue;
       if (rows2.has(key) && !trusted && rows2.get(key).trusted) {
         rows2.get(key).additional = s;
+        (rows2.get(key).linked ||= []).push(d);
         continue;
       }
-      const tags = trusted ? ids.includes("cd3") ? ["BsAb", "TCE"] : ["mAb"] : [d.molecularFormat || "\u5F85\u6838\u5B9E"];
+      const tags = trusted ? tce.has(key) ? ["BsAb", "TCE"] : [
+        "rituximab",
+        "obinutuzumab",
+        "ofatumumab",
+        "ocrelizumab",
+        "ublituximab"
+      ].includes(key) ? ["mAb"] : ["\u5F85\u6838\u5B9E"] : [d.molecularFormat || "\u5F85\u6838\u5B9E"];
       if (!trusted && /\bantibody.drug conjugate\b/i.test(d.mechanisms.join(" ")))
         tags.push("ADC");
       const match = count < wanted.length ? "\u90E8\u5206\u5339\u914D" : !trusted ? "\u5F85\u6838\u5B9E" : ids.length === wanted.length ? "\u5B8C\u5168\u5339\u914D" : "\u5305\u542B\u5168\u90E8";
@@ -1073,9 +1126,28 @@
   var filters = {};
   var cache = /* @__PURE__ */ new Map();
   var scrolls = {};
+  var mode = (m) => {
+    document.body.dataset.mode = m;
+    document.body.classList.toggle(
+      "opened",
+      tab === 3 || m === "B" && innerWidth >= 930
+    );
+    $("#a").setAttribute("aria-pressed", m === "A");
+    $("#b").setAttribute("aria-pressed", m === "B");
+  };
+  $("#a").onclick = () => mode("A");
+  $("#b").onclick = () => mode("B");
+  mode(document.body.dataset.mode);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.body.classList.remove("opened");
+  });
   var page = (k, q) => {
     const path = k + ":" + q;
-    if (!cache.has(path)) cache.set(path, query(k, q, controller?.signal || new AbortController().signal));
+    if (!cache.has(path))
+      cache.set(
+        path,
+        query(k, q, controller?.signal || new AbortController().signal)
+      );
     return cache.get(path);
   };
   var overview = (id) => link(
@@ -1084,7 +1156,11 @@
   );
   var clean = (x) => x.normalize("NFKC").trim().replace(/[‐‑–—]/g, "-").replace(/\s*[+,，×]\s*/g, "\xD7");
   function updateSources() {
-    $("#sources").innerHTML = Object.entries({ drugs: "Open Targets", bio: "UniProt", papers: "Europe PMC" }).map(([k, name]) => {
+    $("#sources").innerHTML = Object.entries({
+      drugs: "Open Targets",
+      bio: "UniProt",
+      papers: "Europe PMC"
+    }).map(([k, name]) => {
       const v = data[k];
       const status = !v ? "\u67E5\u8BE2\u4E2D" : v.error ? "\u672A\u53D6\u5F97\u6570\u636E" : k === "drugs" ? { ok: "\u5DF2\u8FDE\u63A5", partial: "\u90E8\u5206\u8FD4\u56DE", not_queried: "\u65E0\u5B9E\u65F6\u8BB0\u5F55" }[v.status] || "\u5F85\u6838\u5BF9" : k === "bio" ? v.filter((x) => x.id).length + " \u4E2A\u86CB\u767D" : v.length + " \u7BC7";
       return "<span>" + name + " \xB7 " + esc(status) + "</span>";
@@ -1111,6 +1187,7 @@
     scrolls = {};
     selected = null;
     tab = 0;
+    document.body.classList.remove("opened");
     stamp = (/* @__PURE__ */ new Date()).toLocaleString();
     data = {};
     updateSources();
@@ -1137,8 +1214,15 @@
       epcoritamab: "tepkinly"
     }[d.key] || d.brand?.split(" ")[0] || "").toLowerCase();
     if (k === "ema") {
-      box.innerHTML = slug && d.trusted ? link("https://www.ema.europa.eu/en/medicines/human/EPAR/" + enc2(slug), "EPAR \xB7 " + slug) : "\u8BF7\u901A\u8FC7\u4E0A\u65B9 EMA \u68C0\u7D22\u6838\u5B9E\u4EA7\u54C1\u3002";
-      if (d.key === "mosunetuzumab") box.innerHTML += "<br>" + link("https://www.ema.europa.eu/en/documents/assessment-report/lunsumio-epar-public-assessment-report_en.pdf#page=14", "Assessment Report \xB7 Quality \xA72.4");
+      box.innerHTML = slug && d.trusted ? link(
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/" + enc2(slug),
+        "EPAR \xB7 " + slug
+      ) : "\u8BF7\u901A\u8FC7\u4E0A\u65B9 EMA \u68C0\u7D22\u6838\u5B9E\u4EA7\u54C1\u3002";
+      if (d.key === "mosunetuzumab")
+        box.innerHTML += "<br>" + link(
+          "https://www.ema.europa.eu/en/documents/assessment-report/lunsumio-epar-public-assessment-report_en.pdf#page=14",
+          "Assessment Report \xB7 Quality \xA72.4"
+        );
       return;
     }
     try {
@@ -1171,7 +1255,7 @@
     const box = $("aside");
     if (!box) return;
     if (!d) {
-      box.textContent = "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u6761\u4EF6\u7684\u8BB0\u5F55";
+      box.textContent = empty();
       return;
     }
     selected = d.sourceId;
@@ -1190,7 +1274,14 @@
     $("#reg").onclick = () => {
       const target = $("#regbody");
       target.innerHTML = '<small>openFDA \u8FD4\u56DE\u7533\u8BF7\u8BB0\u5F55\u3002\u5BA1\u8BC4\u76EE\u5F55\u53CA PDF \u8BF7\u5728\u5B98\u65B9\u9875\u9762\u6253\u5F00\u3002</small><h3>FDA</h3><div class="us">\u67E5\u8BE2\u4E2D\u2026</div><h3>EMA</h3><div class="eu">\u67E5\u8BE2\u4E2D\u2026</div>';
-      if (d.key === "mosunetuzumab") target.insertAdjacentHTML("beforeend", "<h3>\u5DF2\u6838\u5BF9\u7684\u539F\u6587</h3>" + link("https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761263Orig1s000ChemR.pdf#page=32", "FDA \xB7 Product Quality Review \u7B2C 32 \u9875") + "<p>\u672C\u9875\u51FA\u73B0\u4E0E\u9776\u70B9\u4E0D\u4E00\u81F4\u7684 VEGF \u6587\u5B57\uFF0C\u9700\u6838\u5BF9\u4E0A\u4E0B\u6587\u3002</p>");
+      if (d.key === "mosunetuzumab")
+        target.insertAdjacentHTML(
+          "beforeend",
+          "<h3>\u5DF2\u6838\u5BF9\u7684\u539F\u6587</h3>" + link(
+            "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761263Orig1s000ChemR.pdf#page=32",
+            "FDA \xB7 Product Quality Review \u7B2C 32 \u9875"
+          ) + "<p>\u672C\u9875\u51FA\u73B0\u4E0E\u9776\u70B9\u4E0D\u4E00\u81F4\u7684 VEGF \u6587\u5B57\uFF0C\u9700\u6838\u5BF9\u4E0A\u4E0B\u6587\u3002</p>"
+        );
       regulator(d, "fda", target.querySelector(".us"));
       regulator(d, "ema", target.querySelector(".eu"));
     };
@@ -1203,7 +1294,26 @@
           "ChEMBL \xB7 " + d.id
         )
       );
+    box.insertAdjacentHTML(
+      "afterbegin",
+      '<button class="close" aria-label="\u5173\u95ED\u8BE6\u60C5">\xD7</button>'
+    );
+    box.querySelector(".close").onclick = () => document.body.classList.remove("opened");
+    const records = [
+      ...d.records || [],
+      ...(d.linked || []).flatMap((x) => x.records || [])
+    ];
+    if (records.length)
+      box.insertAdjacentHTML(
+        "beforeend",
+        "<details><summary>\u5B9E\u65F6\u5173\u8054\u8BC1\u636E \xB7 " + records.length + "</summary>" + records.map(
+          (x) => "<p>" + esc(x.targetIds.join(" \xB7 ")) + "<br>" + esc(x.mechanisms.join(" / ")) + "</p>"
+        ).join("") + "</details>"
+      );
     box.scrollTop = 0;
+  }
+  function empty() {
+    return data.drugs?.error ? "\u5B9E\u65F6\u67E5\u8BE2\u5931\u8D25\uFF0C\u4E0D\u80FD\u5224\u65AD\u662F\u5426\u6709\u5339\u914D\u836F\u7269\u3002" : controller && !data.drugs ? "\u6B63\u5728\u67E5\u8BE2\u2026" : rows.length ? "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u8BB0\u5F55\u3002" : "\u672A\u627E\u5230\u53EF\u5C55\u793A\u8BB0\u5F55\uFF0C\u8BF7\u6838\u67E5\u6765\u6E90\u72B6\u6001\u3002";
   }
   function table() {
     const list = rows.filter(
@@ -1213,12 +1323,19 @@
     );
     const main = list.filter((x) => ["\u5B8C\u5168\u5339\u914D", "\u5305\u542B\u5168\u90E8"].includes(x.match));
     const buttons = (arr) => arr.map(
-      (d) => '<button class="drug" data-row="' + rows.indexOf(d) + '"><span><b>' + esc(d.name) + "</b><small>" + esc(d.brand || d.clinicalStage) + "</small></span><span>" + esc(d.tags.join(" / ")) + "</span><span>" + esc(d.match) + "</span><span>" + esc(d.agency) + "</span></button>"
+      (d) => '<button class="drug" data-row="' + rows.indexOf(d) + '"><span><b>' + esc(d.name) + "</b><small>" + esc(d.brand || d.clinicalStage) + '</small></span><span class="wide">' + esc(d.targetIds.slice(0, 4).join(" \xB7 ")) + (d.targetIds.length > 4 ? " \u2026" : "") + '</span><span class="wide moa" title="' + esc(d.mechanisms.join(" / ")) + '">' + esc(d.mechanisms.join(" / ")) + "</span><span>" + esc(d.tags.join(" / ")) + "</span><span>" + esc(d.match) + "</span><span>" + esc(d.agency) + "</span></button>"
     ).join("");
-    out.innerHTML = '<div class="split"><div class="panel"><div class="drug labels"><span>\u836F\u7269 / \u5546\u54C1\u540D</span><span>\u5206\u5B50\u5F62\u5F0F</span><span>\u9776\u70B9\u5173\u7CFB</span><span>\u6279\u51C6\u8BC1\u636E</span></div>' + (buttons(main) || "<p>\u65E0\u5DF2\u786E\u8BA4\u5339\u914D\uFF0C\u8BF7\u6838\u67E5\u5019\u9009\u53CA\u6765\u6E90\u72B6\u6001\u3002</p>") + ["\u5F85\u6838\u5B9E", "\u90E8\u5206\u5339\u914D"].map((m) => {
+    out.innerHTML = '<div class="split"><div class="panel"><div class="drug labels"><span>\u836F\u7269 / \u5546\u54C1\u540D</span><span class="wide">\u5173\u8054\u9776\u70B9</span><span class="wide">\u4F5C\u7528\u673A\u5236</span><span>\u5206\u5B50\u5F62\u5F0F</span><span>\u9776\u70B9\u5173\u7CFB</span><span>\u6279\u51C6\u8BC1\u636E</span></div>' + (buttons(main) || "<p>" + (list.length ? "\u5F53\u524D\u4EC5\u6709\u5019\u9009\u6216\u90E8\u5206\u5339\u914D" : empty()) + "</p>") + ["\u5F85\u6838\u5B9E", "\u90E8\u5206\u5339\u914D"].map((m) => {
       const a = list.filter((d) => d.match === m);
       return a.length ? "<details " + (filters.match === m || m === "\u5F85\u6838\u5B9E" ? "open" : "") + "><summary>" + m + " \xB7 " + a.length + "</summary>" + buttons(a) + "</details>" : "";
     }).join("") + "</div><aside></aside></div>";
+    if (innerWidth >= 930 && list.length && document.body.dataset.mode === "B")
+      document.body.classList.add("opened");
+    const panel = $(".panel");
+    panel.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="count">\u5339\u914D ' + main.length + "\u3000\xB7\u3000\u5F85\u6838\u5B9E " + list.filter((x) => x.match === "\u5F85\u6838\u5B9E").length + "\u3000\xB7\u3000\u90E8\u5206\u5339\u914D " + list.filter((x) => x.match === "\u90E8\u5206\u5339\u914D").length + "</div>"
+    );
     const choose = (d) => {
       detail(d);
       out.querySelectorAll("[data-row]").forEach((b) => {
@@ -1229,8 +1346,8 @@
     };
     out.querySelectorAll("[data-row]").forEach(
       (b) => b.onclick = () => {
+        document.body.classList.add("opened");
         choose(rows[b.dataset.row]);
-        if (innerWidth < 850) $("aside").scrollIntoView();
       }
     );
     choose(
@@ -1245,6 +1362,7 @@
       (b, i) => b.onclick = () => {
         scrolls[tab] = scrollY;
         tab = i;
+        document.body.classList.toggle("opened", tab === 3);
         render();
         scrollTo(0, scrolls[i] || 0);
       }
@@ -1271,12 +1389,17 @@
       return;
     }
     rows = collect(term, r);
-    const state = term.includes("CLDN18.2") ? "\u5F02\u6784\u4F53\u672A\u83B7\u5F97\u7279\u5F02\u8BC1\u636E\uFF0C\u4E0D\u5408\u5E76 CLDN18" : r?.error ? "\u8FDC\u7A0B\u67E5\u8BE2\u672A\u5B8C\u6210 \xB7 \u4EC5\u672C\u5730\u8D44\u6599" : !r ? controller ? "\u5B9E\u65F6\u67E5\u8BE2\u4E2D\u2026" : "\u672C\u5730\u8D44\u6599" : r.status === "ok" ? "\u5DF2\u5408\u5E76\u6570\u636E\u5E93\u5019\u9009 \xB7 \u5C55\u5F00\u5F85\u6838\u5B9E\u67E5\u770B" : "\u6765\u6E90\u6709\u9650 \xB7 " + r.status;
+    const state = term.includes("CLDN18.2") ? "\u5F02\u6784\u4F53\u672A\u83B7\u5F97\u7279\u5F02\u8BC1\u636E\uFF0C\u4E0D\u5408\u5E76 CLDN18" : r?.error ? "\u8FDC\u7A0B\u67E5\u8BE2\u672A\u5B8C\u6210 \xB7 \u4EC5\u672C\u5730\u8D44\u6599" : !r ? controller ? "\u5B9E\u65F6\u67E5\u8BE2\u4E2D\u2026" : "\u672C\u5730\u8D44\u6599" : r.status === "ok" ? "\u5DF2\u5408\u5E76\u6570\u636E\u5E93\u5019\u9009 \xB7 \u5C55\u5F00\u5F85\u6838\u5B9E\u67E5\u770B" : r.status === "partial" ? "\u90E8\u5206\u6765\u6E90\u672A\u5B8C\u6210" : "\u6CA1\u6709\u53EF\u7528\u7684\u5B9E\u65F6\u836F\u7269\u8BB0\u5F55";
     $("#filters").innerHTML = '<div class="line"><input id="find" placeholder="\u7B5B\u9009\u836F\u7269\u6216\u5546\u54C1\u540D" value="' + esc(filters.text) + '">' + ["match", "tags", "agency"].map(
       (k, i) => '<select aria-label="' + k + '"><option value="">' + ["\u5168\u90E8\u5173\u7CFB", "\u5206\u5B50\u5F62\u5F0F", "\u6279\u51C6\u8BC1\u636E"][i] + "</option>" + [...new Set(rows.flatMap((d) => d[k]))].map(
         (v) => "<option " + (filters[k] === v ? "selected" : "") + ">" + esc(v) + "</option>"
       ).join("") + "</select>"
-    ).join("") + "</div><p>" + esc(state) + " \xB7 \u5173\u8054\u8BB0\u5F55\u9700\u6838\u5B9E\u76F4\u63A5\u7ED3\u5408\uFF0C\u6279\u51C6\u8BC1\u636E\u4EC5\u5217\u5DF2\u6574\u7406\u6765\u6E90\u3002</p>";
+    ).join("") + "</div><p>" + esc(state) + " \xB7 \u672C\u5730\u53C2\u8003 " + rows.filter((d) => d.trusted).length + " \xB7 \u5B9E\u65F6\u5019\u9009\uFF08\u53BB\u91CD\u540E\u65B0\u589E\uFF09 " + rows.filter((d) => !d.trusted).length + "</p>";
+    $("#filters .line").insertAdjacentHTML(
+      "beforeend",
+      '<input type="range" id="width" aria-label="\u8BE6\u60C5\u9762\u677F\u5BBD\u5EA6" title="\u8C03\u6574\u8BE6\u60C5\u5BBD\u5EA6" min="31" max="50" value="' + (parseInt(document.body.style.getPropertyValue("--side")) || 39) + '">'
+    );
+    $("#width").oninput = (e) => document.body.style.setProperty("--side", e.target.value + "%");
     for (const item of r?.ambiguous || []) {
       const b = document.createElement("button");
       b.textContent = item.input + " \u2192 " + item.name + " \xB7 " + item.id;
@@ -1299,4 +1422,8 @@
     table();
   }
   render();
+  matchMedia("(max-width:929px)").addEventListener(
+    "change",
+    () => mode(document.body.dataset.mode)
+  );
 })();
