@@ -1,3 +1,6 @@
+import {query} from './direct.js'
+import {canonicalAlias} from './target-aliases.js'
+import {collect} from './evidence.js'
 const $ = (s) => document.querySelector(s),
   out = $("#result"),
   esc = (x) =>
@@ -17,7 +20,7 @@ const link = (u, t) =>
       esc(t) +
       " ↗</a>"
     : "";
-const file = location.protocol === "file:",
+const
   keys = ["drugs", "bio", "papers", "drugs"];
 let term = "CD20×CD3",
   data = {},
@@ -25,21 +28,13 @@ let term = "CD20×CD3",
   rows = [],
   selected,
   controller,
-  stamp = "本地参考目录",
+  stamp = "内置参考记录 · 点击检索更新",
   filters = {},
   cache = new Map(),
   scrolls = {};
 const page = (k, q) => {
-  const path = "api/" + k + "?q=" + enc(q);
-  if (!cache.has(path))
-    cache.set(
-      path,
-      fetch(path, { signal: controller.signal }).then(async (r) => {
-        const v = await r.json();
-        if (!r.ok) throw Error(v.error || r.status);
-        return v;
-      }),
-    );
+  const path=k+':'+q
+  if(!cache.has(path))cache.set(path,query(k,q,controller?.signal||new AbortController().signal))
   return cache.get(path);
 };
 const overview = (id) =>
@@ -54,9 +49,12 @@ const clean = (x) =>
     .trim()
     .replace(/[‐‑–—]/g, "-")
     .replace(/\s*[+,，×]\s*/g, "×");
-$("#hint").textContent = file
-  ? "离线目录 · CD20、CD19、BCMA、CD3 及 CD20 示例。完整检索请使用网关。"
-  : "仅限公开靶点，最多 3 个，用 × 分隔。检索词将发送至外部数据库。";
+function updateSources(){
+$("#sources").innerHTML=Object.entries({drugs:"Open Targets",bio:"UniProt",papers:"Europe PMC"}).map(([k,name])=>{
+const v=data[k];const status=!v?"查询中":v.error?"未取得数据":k==="drugs"?({ok:"已连接",partial:"部分返回",not_queried:"无实时记录"}[v.status]||"待核对"):k==="bio"?v.filter(x=>x.id).length+" 个蛋白":v.length+" 篇"
+return '<span>'+name+' · '+esc(status)+'</span>'}).join("")
+}
+$("#hint").textContent="仅输入公开靶点，最多 3 个。点击检索后直接查询外部数据库。"
 $("#q").oninput = () => $("#q").setCustomValidity("");
 $("form").onsubmit = (e) => {
   e.preventDefault();
@@ -82,17 +80,16 @@ $("form").onsubmit = (e) => {
   scrolls = {};
   selected = null;
   tab = 0;
-  stamp = file ? "离线目录" : new Date().toLocaleString();
-  data = file && term === "MS4A1" ? { ...example } : {};
-  if (file && data.drugs) stamp = "CD20 快照 · 2026-12-26";
-  render();
-  if (!file)
+  stamp=new Date().toLocaleString()
+  data={}
+  updateSources()
+  render()
     for (const k of ["drugs", "bio", "papers"])
       page(k, term)
         .catch((e) => ({ error: e.message }))
         .then((v) => {
           if (c === controller) {
-            data[k] = v;
+            data[k] = v;updateSources();
             if (keys[tab] === k) render();
           }
         });
@@ -103,9 +100,6 @@ function documentList(docs) {
       (d) =>
         '<div class="doc">' +
         link(d.url, d.type) +
-        (d.token
-          ? '<button data-token="' + esc(d.token) + '">定位原文</button>'
-          : "") +
         (d.children?.length
           ? documentList(d.children)
           : /TOC\.html/i.test(d.url)
@@ -114,41 +108,6 @@ function documentList(docs) {
         "</div>",
     )
     .join("");
-}
-function locate(el) {
-  el.querySelectorAll("[data-token]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        b.disabled = true;
-        b.textContent = "解析中…";
-        try {
-          const v = await page("pdf", b.dataset.token),
-            url = b.parentNode.querySelector("a").href.split("#")[0];
-          b.outerHTML =
-            "<details open><summary>" +
-            (!v.text
-              ? "正文不可提取"
-              : v.hits.length +
-                " 处命中 · 请核读上下文，章节为推测，不能据此认定产品方法") +
-            '</summary><div class="hits">' +
-            v.hits
-              .map(
-                (h) =>
-                  "<p>" +
-                  link(url + "#page=" + h.page, "PDF " + h.page) +
-                  " " +
-                  esc(h.section) +
-                  "<br>" +
-                  esc(h.line) +
-                  "</p>",
-              )
-              .join("") +
-            "</div></details>";
-        } catch {
-          b.textContent = "无法解析，请查原文";
-        }
-      }),
-  );
 }
 async function regulator(d, k, box, n = 0) {
   const slug = (
@@ -161,26 +120,21 @@ async function regulator(d, k, box, n = 0) {
     d.brand?.split(" ")[0] ||
     ""
   ).toLowerCase();
-  if (k === "ema" && (!slug || !d.trusted)) {
-    box.textContent = "未核定 EPAR 产品名，请使用官方检索。";
-    return;
+  if(k==='ema'){
+  box.innerHTML=slug&&d.trusted?link('https://www.ema.europa.eu/en/medicines/human/EPAR/'+enc(slug),'EPAR · '+slug):'请通过上方 EMA 检索核实产品。'
+  if(d.key==='mosunetuzumab')box.innerHTML+='<br>'+link('https://www.ema.europa.eu/en/documents/assessment-report/lunsumio-epar-public-assessment-report_en.pdf#page=14','Assessment Report · Quality §2.4')
+  return
   }
   try {
     const v = await page(
       k,
-      k === "ema"
-        ? slug
-        : d.key +
+      d.key +
             "~" +
             (d.approval.identifier?.match(/BLA (\d+)/)?.[1] || "") +
             "~" +
             n,
     );
-    if (k === "ema")
-      box.innerHTML =
-        link(v.url, "EPAR · " + slug) +
-        (documentList(v.docs) || " 未提取到英文文件");
-    else {
+    {
       box.innerHTML =
         "<small>申请检索结果 " +
         v.total +
@@ -220,9 +174,9 @@ async function regulator(d, k, box, n = 0) {
         };
       }
     }
-    locate(box);
+
   } catch {
-    box.textContent = "未取得资料，请查官方入口。";
+    box.textContent = "openFDA 读取失败，请重试检索或打开官方入口。";
   }
 }
 function detail(d) {
@@ -283,17 +237,10 @@ function detail(d) {
   };
   $("#reg").onclick = () => {
     const target = $("#regbody");
-    if (file || !controller) {
-      target.innerHTML =
-        file && d.key === "rituximab"
-          ? example.fda
-              .map((x) => overview(x.id) + documentList(x.docs))
-              .join("")
-          : "请在联网版提交检索后加载。";
-      return;
-    }
+    
     target.innerHTML =
-      '<h3>FDA</h3><div class="us">查询中…</div><h3>EMA</h3><div class="eu">查询中…</div>';
+      '<small>openFDA 返回申请记录。审评目录及 PDF 请在官方页面打开。</small><h3>FDA</h3><div class="us">查询中…</div><h3>EMA</h3><div class="eu">查询中…</div>';
+    if(d.key==="mosunetuzumab")target.insertAdjacentHTML("beforeend","<h3>已核对的原文</h3>"+link("https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761263Orig1s000ChemR.pdf#page=32","FDA · Product Quality Review 第 32 页")+"<p>本页出现与靶点不一致的 VEGF 文字，需核对上下文。</p>")
     regulator(d, "fda", target.querySelector(".us"));
     regulator(d, "ema", target.querySelector(".eu"));
   };
@@ -347,7 +294,7 @@ function table() {
         const a = list.filter((d) => d.match === m);
         return a.length
           ? "<details " +
-              (filters.match === m || (!main.length && m === "待核实")
+              (filters.match === m || (m === "待核实")
                 ? "open"
                 : "") +
               "><summary>" +
@@ -410,8 +357,8 @@ function render() {
     if (!r || r.error) {
       out.textContent = r?.error
         ? "查询未完成"
-        : file || !controller
-          ? "请在联网版检索，或离线查询 CD20 示例。"
+        : !controller
+          ? "点击顶部检索获取实时数据。"
           : "查询中…";
       return;
     }
@@ -473,7 +420,7 @@ function render() {
           ? "实时查询中…"
           : "本地资料"
         : r.status === "ok"
-          ? "已合并数据库候选"
+          ? "已合并数据库候选 · 展开待核实查看"
           : "来源有限 · " + r.status;
   $("#filters").innerHTML =
     '<div class="line"><input id="find" placeholder="筛选药物或商品名" value="' +

@@ -1,1271 +1,1302 @@
-const example={"bio": [{"n": "MS4A1", "id": "P11836", "info": "B-lymphocyte antigen CD20", "notes": [["FUNCTION", "B-lymphocyte-specific membrane protein that plays a role in the regulation of cellular calcium influx necessary for the development, differentiation, and activation of B-lymphocytes (PubMed:12920111, PubMed:3925015, PubMed:7684739). Functions as a store-operated calcium (SOC) channel component promoting calcium influx after activation by the B-cell receptor/BCR (PubMed:12920111, PubMed:18474602, PubMed:7684739)"], ["SUBCELLULAR LOCATION", "Cell membrane Cell membrane"], ["TISSUE SPECIFICITY", "Expressed on B-cells"]]}], "drugs": {"drugs": [{"name": "TOSITUMOMAB 131I", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_3", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL3833304"}, {"name": "FBT-A05", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_1_2", "targetIds": ["MS4A1", "CD3E", "CD3G", "CD3D"], "mechanisms": ["B-lymphocyte antigen CD20 cross-linking agent", "T cell surface glycoprotein CD3 cross-linking agent"], "sourceId": "ot-CHEMBL2109351"}, {"name": "MT-3724", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_2", "targetIds": ["MS4A1", "RPSA", "RPS27", "RPS6", "RPS2", "RPS3", "RPS3A", "RPS4X", "RPS4Y1", "RPS5", "RPS7", "RPS8", "RPS9", "RPS10", "RPS11", "RPS12", "RPS13", "RPS14", "RPS15", "RPS15A", "RPS16", "RPS17", "RPS18", "RPS19", "RPS20", "RPS21", "RPS23", "RPS24", "RPS25", "RPS26", "RPS27A", "RPS28", "RPS29", "FAU", "RPL3", "RPL4", "RPL5", "RPL6", "RPL7", "RPL7A", "RPL8", "RPL9", "RPL10", "RPL10A", "RPL11", "RPL12", "RPL13", "RPL13A", "RPL14", "RPL15", "RPL17", "RPL18", "RPL18A", "RPL19", "RPL21", "RPL22", "RPL23", "RPL23A", "RPL24", "RPL26", "RPL27", "RPL27A", "RPL28", "RPL29", "RPL30", "RPL31", "RPL32", "RPL34", "RPL35", "RPL35A", "RPL36", "RPL36A", "RPL37", "RPL37A", "RPL38", "RPL39", "RPL41", "RPLP0", "RPLP1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent", "80S Ribosome inhibitor"], "sourceId": "ot-CHEMBL4297789"}, {"name": "TOSITUMOMAB", "brand": "", "approval": {"agency": "global", "status": "approved"}, "clinicalStage": "APPROVAL", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL1201604"}, {"name": "OCARATUZUMAB", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_2", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL2109665"}, {"name": "EPCORITAMAB", "brand": "", "approval": {"agency": "global", "status": "approved"}, "clinicalStage": "APPROVAL", "targetIds": ["MS4A1", "CD3E", "CD3G", "CD3D"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent", "T cell surface glycoprotein CD3 binding agent"], "sourceId": "ot-CHEMBL4650393"}, {"name": "YTTRIUM Y 90 IBRITUMOMAB TIUXETAN", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_2", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL2108667"}, {"name": "LFB-R603", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_1", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL2109348"}, {"name": "TRU-015", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_2", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL4297845"}, {"name": "VELTUZUMAB", "brand": "", "approval": {"agency": "global", "status": "unknown"}, "clinicalStage": "PHASE_2", "targetIds": ["MS4A1"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent"], "sourceId": "ot-CHEMBL1743088"}, {"name": "ODRONEXTAMAB", "brand": "", "approval": {"agency": "global", "status": "approved"}, "clinicalStage": "APPROVAL", "targetIds": ["MS4A1", "CD3E", "CD3G", "CD3D"], "mechanisms": ["B-lymphocyte antigen CD20 binding agent", "T cell surface glycoprotein CD3 binding agent"], "sourceId": "ot-CHEMBL4298084"}, {"name": "mosunetuzumab-axgb", "brand": "LUNSUMIO", "approval": {"agency": "FDA", "identifier": "BLA 761263", "status": "approved", "initialYear": 2022}, "targetIds": ["CD3", "MS4A1"], "mechanisms": ["Engages CD20 on B cells and CD3 on T cells, inducing T-cell-mediated lysis of CD20-expressing cells."], "sourceId": "lunsumio-label"}, {"name": "glofitamab-gxbm", "brand": "COLUMVI", "approval": {"agency": "FDA", "identifier": "BLA 761309", "status": "approved", "initialYear": 2023}, "targetIds": ["CD3", "MS4A1"], "mechanisms": ["Engages CD20 on B cells and CD3 on T cells, redirecting T cells to lyse CD20-expressing cells."], "sourceId": "columvi-label"}, {"name": "rituximab", "brand": "Rituxan", "approval": {"agency": "FDA", "identifier": "BLA 103705", "status": "approved", "initialYear": 1997}, "targetIds": ["MS4A1"], "mechanisms": ["Antibody-mediated cell killing"], "sourceId": "rituximab-epar"}, {"name": "obinutuzumab", "brand": "Gazyva", "approval": {"agency": "FDA", "identifier": "BLA 125486", "status": "approved", "initialYear": 2013}, "targetIds": ["MS4A1"], "mechanisms": ["Antibody-mediated cell killing"], "sourceId": "obinutuzumab-epar"}, {"name": "ofatumumab", "brand": "Arzerra / Kesimpta", "approval": {"agency": "FDA", "identifier": "BLA 125326", "status": "approved", "initialYear": 2009}, "targetIds": ["MS4A1"], "mechanisms": ["Antibody-mediated cell killing"], "sourceId": "ofatumumab-epar"}, {"name": "ocrelizumab", "brand": "Ocrevus", "approval": {"agency": "FDA", "identifier": "BLA 761053", "status": "approved", "initialYear": 2017}, "targetIds": ["MS4A1"], "mechanisms": ["Antibody-mediated cell killing"], "sourceId": "ocrelizumab-epar"}, {"name": "ublituximab-xiiy", "brand": "Briumvi", "approval": {"agency": "FDA", "identifier": "BLA 761238", "status": "approved", "initialYear": 2022}, "targetIds": ["MS4A1"], "mechanisms": ["Antibody-mediated cell killing"], "sourceId": "ublituximab-xiiy-epar"}], "sources": [{"id": "blincyto-label", "recordId": "125557s030", "title": "FDA · BLINCYTO prescribing information (2024)", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/125557s030lbl.pdf", "locator": "Highlights; sections 1 and 12.1", "checkedAt": "2026-11-10", "verification": "reviewed"}, {"id": "lunsumio-label", "recordId": "761263s010", "title": "FDA · LUNSUMIO prescribing information (2026)", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761263s010lbl.pdf", "locator": "Highlights; sections 1 and 12.1", "checkedAt": "2026-11-10", "verification": "reviewed"}, {"id": "columvi-label", "recordId": "761309s006", "title": "FDA · COLUMVI prescribing information (2026)", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761309s006lbl.pdf", "locator": "Highlights; sections 1 and 12.1", "checkedAt": "2026-11-10", "verification": "reviewed"}, {"id": "rituximab-epar", "title": "EMA · rituximab medicine overview", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/mabthera", "locator": "How does the medicine work?", "checkedAt": "2026-11-11", "verification": "reviewed"}, {"id": "obinutuzumab-epar", "title": "EMA · obinutuzumab medicine overview", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/gazyvaro", "locator": "How does the medicine work?", "checkedAt": "2026-11-11", "verification": "reviewed"}, {"id": "ofatumumab-epar", "title": "EMA · ofatumumab medicine overview", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kesimpta", "locator": "How does the medicine work?", "checkedAt": "2026-11-11", "verification": "reviewed"}, {"id": "ocrelizumab-epar", "title": "EMA · ocrelizumab medicine overview", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/ocrevus", "locator": "How does the medicine work?", "checkedAt": "2026-11-11", "verification": "reviewed"}, {"id": "ublituximab-xiiy-epar", "title": "EMA · ublituximab-xiiy medicine overview", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/briumvi", "locator": "How does the medicine work?", "checkedAt": "2026-11-11", "verification": "reviewed"}, {"id": "ot-CHEMBL3833304", "title": "Open Targets · TOSITUMOMAB 131I", "url": "https://platform.opentargets.org/drug/CHEMBL3833304", "locator": "Target–drug association · PHASE_3", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL2109351", "title": "Open Targets · FBT-A05", "url": "https://platform.opentargets.org/drug/CHEMBL2109351", "locator": "Target–drug association · PHASE_1_2", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL4297789", "title": "Open Targets · MT-3724", "url": "https://platform.opentargets.org/drug/CHEMBL4297789", "locator": "Target–drug association · PHASE_2", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL1201604", "title": "Open Targets · TOSITUMOMAB", "url": "https://platform.opentargets.org/drug/CHEMBL1201604", "locator": "Target–drug association · APPROVAL", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL2109665", "title": "Open Targets · OCARATUZUMAB", "url": "https://platform.opentargets.org/drug/CHEMBL2109665", "locator": "Target–drug association · PHASE_2", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL4650393", "title": "Open Targets · EPCORITAMAB", "url": "https://platform.opentargets.org/drug/CHEMBL4650393", "locator": "Target–drug association · APPROVAL", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL2108667", "title": "Open Targets · YTTRIUM Y 90 IBRITUMOMAB TIUXETAN", "url": "https://platform.opentargets.org/drug/CHEMBL2108667", "locator": "Target–drug association · PHASE_2", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL2109348", "title": "Open Targets · LFB-R603", "url": "https://platform.opentargets.org/drug/CHEMBL2109348", "locator": "Target–drug association · PHASE_1", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL4297845", "title": "Open Targets · TRU-015", "url": "https://platform.opentargets.org/drug/CHEMBL4297845", "locator": "Target–drug association · PHASE_2", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL1743088", "title": "Open Targets · VELTUZUMAB", "url": "https://platform.opentargets.org/drug/CHEMBL1743088", "locator": "Target–drug association · PHASE_2", "checkedAt": "2026-12-26", "verification": "imported"}, {"id": "ot-CHEMBL4298084", "title": "Open Targets · ODRONEXTAMAB", "url": "https://platform.opentargets.org/drug/CHEMBL4298084", "locator": "Target–drug association · APPROVAL", "checkedAt": "2026-12-26", "verification": "imported"}], "status": "ok"}, "papers": [{"id": "42819571", "source": "MED", "title": "Chemoimmunotherapy-associated CD20 (&lt;i&gt;MS4A1&lt;/i&gt;) resistance mutations in Waldenström macroglobulinemia: Epitope disruption independent of expression with implications for CD20-directed cellular therapies.", "journalTitle": "Hemasphere", "pubYear": "2026"}, {"id": "41993182", "source": "MED", "title": "Dual-trigger model of CD20 escape: NONO regulation and cryptic splicing induced by transcript overload in pediatric B-ALL.", "journalTitle": "Front Immunol", "pubYear": "2026"}, {"id": "42375167", "source": "MED", "title": "Anti-CD20 and -PD-1 antibody effects on proliferation, apoptosis and cell cycle of endometrial cancer cells.", "journalTitle": "Oncol Lett", "pubYear": "2026"}, {"id": "42412554", "source": "MED", "title": "CD20+ T follicular helper-like cells drive antigen-specific autoimmunity in bullous pemphigoid.", "journalTitle": "J Clin Invest", "pubYear": "2026"}, {"id": "43230963", "source": "MED", "title": "AKT inhibition potentiates efficacy of BTK inhibitor and anti-CD20-based therapeutic regimens in preclinical models of activated B cell-diffuse large B cell lymphoma.", "journalTitle": "Haematologica", "pubYear": "2026"}, {"id": "41226926", "source": "MED", "title": "The Impact of Surface CD20 Expression and Soluble CD20 Levels on In Vivo Cell Fragility in Chronic Lymphocytic Leukemia.", "journalTitle": "J Clin Med", "pubYear": "2025"}, {"id": "PPR1224014", "source": "PPR", "title": "Glucose-Responsive CD20+ Cytotoxic T Cells: A Novel Pro-inflammatory Mediator in the Immunopathogenesis of Type 2 Diabetes", "pubYear": "2026"}, {"id": "PPR1089979", "source": "PPR", "title": "The Impact of Surface CD20 Expression and Soluble CD20 Levels on In Vivo Cell Fragility in Chronic Lymphocytic Leukemia", "pubYear": "2025"}, {"id": "42421753", "source": "MED", "title": "Efficacy of high-frequency low-dose rituximab and acalabrutinib in chronic lymphocytic leukemia.", "journalTitle": "Hemasphere", "pubYear": "2026"}, {"id": "PPR1215672", "source": "PPR", "title": "Spatial and single-cell profiling of the human fallopian tube reveals regional epithelial variation and intra-epithelial CD20⁺CD8⁺ cells", "pubYear": "2026"}, {"id": "PPR1231102", "source": "PPR", "title": "Targeting glucocorticoid-induced CD20 activation in preclinical models of B-ALL", "pubYear": "2025"}, {"id": "41182411", "source": "MED", "title": "MS4A1 regulates M1-polarized tumor-associated macrophage infiltration, angiogenesis, and cancer progression through the HIPPO pathway in lung adenocarcinoma.", "journalTitle": "Cancer Immunol Immunother", "pubYear": "2025"}, {"id": "40849886", "source": "MED", "title": "CD20+ natural killer cells are polyfunctional, memory-like cells that are enriched in inflammatory disorders.", "journalTitle": "J Immunol", "pubYear": "2025"}, {"id": "41816716", "source": "MED", "title": "CD20 molecule deficiency and carrier frequency: a village-based screening study.", "journalTitle": "Turk J Med Sci", "pubYear": "2026"}, {"id": "42121895", "source": "MED", "title": "Molecular Mechanisms of Resistance to Bispecific Antibodies in Diffuse Large B-Cell Lymphoma.", "journalTitle": "Cells", "pubYear": "2026"}], "fda": [{"id": "BLA761140", "name": "RIABNI", "docs": [{"id": "65984", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/761140Orig1s000TOC.html", "date": "20210126", "type": "Review"}, {"id": "71216", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761140s001lbl.pdf", "date": "20220606", "type": "Label"}, {"id": "71220", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/761140Orig1s001ltr.pdf", "date": "20220606", "type": "Letter"}, {"id": "82515", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761140Orig1s004ltr.pdf", "date": "20250610", "type": "Letter"}, {"id": "82521", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761140s004lbl.pdf", "date": "20250610", "type": "Label"}, {"id": "65613", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761140s000lbl.pdf", "date": "20201217", "type": "Label"}, {"id": "65646", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/761140Orig1s000ltr.pdf", "date": "20201221", "type": "Letter"}, {"id": "87320", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761140Orig1s005ltr.pdf", "date": "20260929", "type": "Letter"}, {"id": "87359", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761140s005lbl.pdf", "date": "20261006", "type": "Label"}, {"id": "87360", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761140s005lbl.pdf", "date": "20261006", "type": "Medication Guide"}]}, {"id": "BLA761376", "name": "ZIMRIXBY", "docs": [{"id": "86788", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761376Orig1s000ltr.pdf", "date": "20260804", "type": "Letter"}, {"id": "87034", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761376Orig1s000lbl.pdf", "date": "20260825", "type": "Label"}, {"id": "87050", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761376Orig1s000lbl.pdf#page=42", "date": "20260827", "type": "Medication Guide"}]}, {"id": "BLA761064", "name": "RITUXAN HYCELA", "docs": [{"id": "55872", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2017/761064Orig1s000TOC.html", "date": "20181011", "type": "Review"}, {"id": "61348", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761064s009lbl.pdf", "date": "20191219", "type": "Label"}, {"id": "61392", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761064Orig1s009ltr.pdf", "date": "20191223", "type": "Letter"}, {"id": "48800", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/761064s000lbl.pdf", "date": "20170622", "type": "Label"}, {"id": "62835", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/761064Orig1s008,s010ltr.pdf", "date": "20200506", "type": "Letter"}, {"id": "62838", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761064s008s010lbl.pdf", "date": "20200506", "type": "Label"}, {"id": "48827", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/761064Orig1s000ltr.pdf", "date": "20170626", "type": "Letter"}, {"id": "62834", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/761064Orig1s008,s010ltr.pdf", "date": "20200506", "type": "Letter"}, {"id": "62839", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761064s008s010lbl.pdf", "date": "20200506", "type": "Label"}, {"id": "67770", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761064s013lbl.pdf", "date": "20210611", "type": "Label"}, {"id": "67771", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761064s013lbl.pdf#page=28", "date": "20210611", "type": "Medication Guide"}, {"id": "67777", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/761064Orig1s013ltr.pdf", "date": "20210614", "type": "Letter"}]}, {"id": "BLA761088", "name": "TRUXIMA", "docs": [{"id": "57808", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2018/761088Orig1s000TOC.html", "date": "20190225", "type": "Review"}, {"id": "63389", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/761088Orig1s009ltr.pdf", "date": "20200602", "type": "Letter"}, {"id": "63393", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761088s009lbl.pdf", "date": "20200602", "type": "Label"}, {"id": "61354", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761088s005s006lbl.pdf", "date": "20191219", "type": "Label"}, {"id": "61404", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761088Orig1s005, s006ltr.pdf", "date": "20191223", "type": "Letter"}, {"id": "86424", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761088Orig1s035ltr.pdf", "date": "20260702", "type": "Letter"}, {"id": "86466", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761088s035lbl.pdf", "date": "20260706", "type": "Label"}, {"id": "58847", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761088Orig1s001s002_Replacementlbl.pdf", "date": "20190531", "type": "Label"}, {"id": "58857", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761088Orig1s001s002Replacementltr.pdf", "date": "20190531", "type": "Letter"}, {"id": "61355", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761088s005s006lbl.pdf", "date": "20191219", "type": "Label"}, {"id": "61403", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761088Orig1s005, s006ltr.pdf", "date": "20191223", "type": "Letter"}, {"id": "58846", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761088Orig1s001s002_Replacementlbl.pdf", "date": "20190531", "type": "Label"}]}, {"id": "BLA761103", "name": "RUXIENCE", "docs": [{"id": "59773", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761103Orig1s000TOC.html", "date": "20190820", "type": "Review"}, {"id": "69320", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761103s005lbl.pdf", "date": "20211116", "type": "Label"}, {"id": "69336", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/761103Orig1s005ltr.pdf", "date": "20211117", "type": "Letter"}, {"id": "59405", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761103s000lbl.pdf", "date": "20190723", "type": "Label"}, {"id": "59442", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/761103Orig1s000ltr.pdf", "date": "20190820", "type": "Letter"}, {"id": "75831", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761103Orig1s011ltr.pdf", "date": "20231017", "type": "Letter"}, {"id": "75866", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761103s011lbl.pdf", "date": "20231020", "type": "Label"}, {"id": "63306", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761103s003lbl.pdf", "date": "20200527", "type": "Label"}, {"id": "63330", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/761103Orig1s003ltr.pdf", "date": "20200529", "type": "Letter"}, {"id": "82524", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761103s014lbl.pdf", "date": "20250610", "type": "Label"}, {"id": "87319", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761103Orig1s020ltr.pdf", "date": "20260929", "type": "Letter"}, {"id": "87361", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761103s020lbl.pdf", "date": "20261006", "type": "Label"}]}, {"id": "BLA103705", "name": "RITUXAN", "docs": [{"id": "43275", "url": "https://web.archive.org/web/20170210011738/http://www.fda.gov/Drugs/DevelopmentApprovalProcess/HowDrugsareDevelopedandApproved/ApprovalApplications/TherapeuticBiologicApplications/ucm093345.htm", "date": "20040922", "type": "Review"}, {"id": "43276", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/bla/2011/103705Orig1s5344.pdf", "date": "20140801", "type": "Review"}, {"id": "39677", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/103705s5367s5388lbl.pdf", "date": "20121019", "type": "Label"}, {"id": "9420", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/103705Orig1s5367,s5388ltr.pdf", "date": "20121022", "type": "Letter"}, {"id": "39672", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/1997/ritugen112697-lab.pdf", "date": "20040922", "type": "Label"}, {"id": "23942", "url": "http://www.fda.gov/Drugs/DrugSafety/PostmarketDrugSafetyInformationforPatientsandProviders/ucm109106.htm", "date": "20040922", "type": "Other Important Information from FDA"}, {"id": "31614", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/1997/ritugen112697L.htm", "date": "20040922", "type": "Letter"}, {"id": "39678", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/103705s5373lbl.pdf", "date": "20120730", "type": "Label"}, {"id": "9421", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/103705Orig1s5373ltr.pdf", "date": "20120717", "type": "Letter"}, {"id": "57357", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/103705s5454lbl.pdf", "date": "20190128", "type": "Label"}, {"id": "57532", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/103705Orig1s5454ltr.pdf", "date": "20190213", "type": "Letter"}, {"id": "18607", "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/103705s5230-s5231lbl.pdf", "date": "20061002", "type": "Label"}]}]};
-const {targetNameKey,canonicalAlias,canonicalTargetKey,targetSearchAliases}=(()=>{
-const targetNameKey = (value) =>
-  String(value ?? "")
-    .normalize("NFKC")
-    .trim()
-    .replace(/[‐‑‒–—−]/g, "-")
-    .replace(/\s+/g, " ")
-    .toLowerCase();
-const aliases = new Map([
-  ["cd20", "MS4A1"],
-  ["her2","ERBB2"],["her-2","ERBB2"],["cd8α","CD8A"],["cd8-alpha","CD8A"],["claudin18.2","CLDN18.2"],["pdl1","CD274"],
-  ["cd123", "IL3RA"],
-  ["pd-l1", "CD274"],
-  ["pd-1", "PDCD1"],
-  ["pd1", "PDCD1"],
-  ["bcma", "TNFRSF17"],
-  ["b-cell maturation antigen", "TNFRSF17"],
-  ["cd3 receptor", "CD3"],
-  ["tl1a", "TNFSF15"],
-  ["4-1bb", "TNFRSF9"],
-]);
-const canonicalAlias = (value) => aliases.get(targetNameKey(value)) || value;
-const canonicalTargetKey = (value) => targetNameKey(canonicalAlias(value));
-
-function targetSearchAliases(value) {
-  const key = canonicalTargetKey(value);
-  return [...new Set([targetNameKey(value), key, ...[...aliases]
-    .filter(([, canonical]) => targetNameKey(canonical) === key).map(([alias]) => alias)])].filter(Boolean);
-}
-
-return {targetNameKey,canonicalAlias,canonicalTargetKey,targetSearchAliases}})();
-const {bindingAssertion,prepareTargetMatch,classifyTargetMatch}=(()=>{
-// Identity, direct interaction, and completeness are independent assertions.
-const key=targetNameKey,canonical=canonicalTargetKey;
-
-const unique = (items) => [...new Set(items)];
-const sameSet = (left, right) => left.size === right.size && [...left].every((id) => right.has(id));
-
-function identityIndex(targets) {
-  const ids = new Map();
-  const names = new Map();
-  const add = (index, value, target) => {
-    if (!value) return;
-    const label = canonical(value);
-    if (!index.has(label)) index.set(label, new Set());
-    index.get(label).add(target.id);
-  };
-  for (const target of targets) {
-    if (target.resolutionStatus && target.resolutionStatus !== "resolved") continue;
-    for (const value of [
-      target.canonicalId,
-      target.ensemblId,
-      target.hgncId,
-      ...(target.ensemblIds || []),
-      ...(target.uniprotIds || []),
-    ])
-      add(ids, value, target);
-    for (const value of [
-      target.id,
-      target.geneSymbol,
-      target.label,
-      target.canonicalName,
-      ...(target.aliases || []),
-      ...(target.synonyms || []),
-    ])
-      add(names, value, target);
+(() => {
+  // src/provider-status.js
+  function providerIssue(error) {
+    const status = error?.details?.status ?? Number(error?.message?.match(/^upstream_(\d{3})$/)?.[1]);
+    if (status === 429) return { state: "rate_limited", status };
+    if (status) return { state: "upstream_error", status };
+    if (error?.name === "TimeoutError") return { state: "timeout" };
+    if (error?.name === "AbortError") return { state: "cancelled" };
+    if (error?.name === "SyntaxError" || /^unexpected_/.test(error?.message))
+      return { state: "parse_error" };
+    if (error?.details?.reason === "graphql_errors")
+      return { state: "upstream_error", reason: "graphql_errors" };
+    return { state: "unavailable" };
   }
-  const lookup = (index, value) => {
-    const hits = index.get(canonical(value));
-    return hits?.size === 1 ? [...hits][0] : null;
-  };
-  return {
-    name: (value) => lookup(names, value),
-    raw: (raw) => {
-      const id = raw.id?.replace(/^(ENSG\d+)\.\d+$/, "$1");
-      const stable = lookup(ids, id);
-      const symbol = lookup(names, raw.approvedSymbol);
-      // A known stable identifier has precedence over display text.
-      if (stable)
-        return {
-          id: stable,
-          basis: "stable_identifier",
-          ...(symbol && stable !== symbol ? { alternateSymbolId: symbol } : {}),
-        };
-      const target = targets.find((item) => item.id === symbol);
-      if (id && /^ENSG\d+$/.test(id) && (target?.ensemblId || target?.ensemblIds?.length))
-        return { id, basis: "unmapped_identifier" };
-      return {
-        id: symbol || (canonical(raw.approvedSymbol || id) || "").toUpperCase(),
-        basis: symbol ? "entity_alias" : "unmapped_identity",
-      };
+
+  // src/catalog.js
+  var checkedAt = "2026-11-10";
+  var targets = [
+    {
+      id: "CD3",
+      label: "CD3",
+      kind: "complex",
+      aliases: ["CD3 complex"],
+      sourceId: "blincyto-label"
     },
+    { id: "CD19", label: "CD19", kind: "protein", aliases: [], sourceId: "blincyto-label" },
+    { id: "CD20", label: "CD20", kind: "protein", aliases: [], sourceId: "lunsumio-label" }
+  ];
+  var sources = [
+    {
+      id: "blincyto-label",
+      recordId: "125557s030",
+      title: "FDA \xB7 BLINCYTO prescribing information (2024)",
+      url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/125557s030lbl.pdf",
+      locator: "Highlights; sections 1 and 12.1",
+      checkedAt,
+      verification: "reviewed"
+    },
+    {
+      id: "lunsumio-label",
+      recordId: "761263s010",
+      title: "FDA \xB7 LUNSUMIO prescribing information (2026)",
+      url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761263s010lbl.pdf",
+      locator: "Highlights; sections 1 and 12.1",
+      checkedAt,
+      verification: "reviewed"
+    },
+    {
+      id: "columvi-label",
+      recordId: "761309s006",
+      title: "FDA \xB7 COLUMVI prescribing information (2026)",
+      url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761309s006lbl.pdf",
+      locator: "Highlights; sections 1 and 12.1",
+      checkedAt,
+      verification: "reviewed"
+    }
+  ];
+  var drugs = [
+    {
+      id: "blinatumomab",
+      name: "blinatumomab",
+      brand: "BLINCYTO",
+      molecularFormat: "Bispecific antibody",
+      actionType: "T-cell engagement",
+      mechanisms: ["Binds CD19 on B cells and CD3 on T cells, promoting T-cell-mediated killing of CD19-expressing cells."],
+      targetIds: ["CD3", "CD19"],
+      sourceId: "blincyto-label",
+      approval: { agency: "FDA", identifier: "BLA 125557", status: "approved", initialYear: 2014 },
+      verification: "reviewed",
+      updatedAt: checkedAt
+    },
+    {
+      id: "mosunetuzumab-axgb",
+      name: "mosunetuzumab-axgb",
+      brand: "LUNSUMIO",
+      molecularFormat: "Bispecific antibody",
+      actionType: "T-cell engagement",
+      mechanisms: ["Engages CD20 on B cells and CD3 on T cells, inducing T-cell-mediated lysis of CD20-expressing cells."],
+      targetIds: ["CD3", "CD20"],
+      sourceId: "lunsumio-label",
+      approval: { agency: "FDA", identifier: "BLA 761263", status: "approved", initialYear: 2022 },
+      verification: "reviewed",
+      updatedAt: checkedAt
+    },
+    {
+      id: "glofitamab-gxbm",
+      name: "glofitamab-gxbm",
+      brand: "COLUMVI",
+      molecularFormat: "Bispecific antibody",
+      actionType: "T-cell engagement",
+      mechanisms: ["Engages CD20 on B cells and CD3 on T cells, redirecting T cells to lyse CD20-expressing cells."],
+      targetIds: ["CD3", "CD20"],
+      sourceId: "columvi-label",
+      approval: { agency: "FDA", identifier: "BLA 761309", status: "approved", initialYear: 2023 },
+      verification: "reviewed",
+      updatedAt: checkedAt
+    }
+  ];
+  var catalog = { targets, sources, drugs };
+  var cd20Example = [
+    { name: "rituximab", brand: "Rituxan", application: "103705", year: 1997, epar: "mabthera" },
+    { name: "obinutuzumab", brand: "Gazyva", application: "125486", year: 2013, epar: "gazyvaro" },
+    { name: "ofatumumab", brand: "Arzerra / Kesimpta", application: "125326", year: 2009, epar: "kesimpta" },
+    { name: "ocrelizumab", brand: "Ocrevus", application: "761053", year: 2017, epar: "ocrevus" },
+    { name: "ublituximab-xiiy", brand: "Briumvi", application: "761238", year: 2022, epar: "briumvi" }
+  ];
+  var sampleCatalog = {
+    targets,
+    drugs: [
+      ...drugs,
+      ...cd20Example.map(({ name, brand, application, year }) => ({
+        id: name,
+        name,
+        brand,
+        targetIds: ["CD20"],
+        mechanisms: ["Antibody-mediated cell killing"],
+        sourceId: `${name}-epar`,
+        approval: {
+          agency: "FDA",
+          identifier: `BLA ${application}`,
+          status: "approved",
+          initialYear: year
+        },
+        verification: "reviewed",
+        updatedAt: "2026-11-11"
+      }))
+    ],
+    sources: [
+      ...sources,
+      ...cd20Example.map(({ name, epar }) => ({
+        id: `${name}-epar`,
+        title: `EMA \xB7 ${name} medicine overview`,
+        url: `https://www.ema.europa.eu/en/medicines/human/EPAR/${epar}`,
+        locator: "How does the medicine work?",
+        checkedAt: "2026-11-11",
+        verification: "reviewed"
+      }))
+    ]
   };
-}
-
-// Only parse closed, positively asserted binding lists. A mention, a study
-// keyword, or a downstream effect cannot supply a binding arm.
-function bindingAssertion(text, name) {
-  const statement = key(text).replace(/\.$/, "");
-  const arity = statement.match(/\b(monospecific|bispecific|trispecific|tetraspecific)\b/);
-  const expected =
-    { monospecific: 1, bispecific: 2, trispecific: 3, tetraspecific: 4 }[arity?.[1]] ||
-    (/\b(?:binds|recognizes)\s+(?:specifically\s+)?(?:only|exclusively)\s+(?:to\s+)?/.test(
-      statement,
-    )
-      ? 1
-      : 0);
-  if (
-    !expected ||
-    /\b(not|neither|only predicted|may|might|could|designed to|putative|potentially|payload)\b/.test(
-      statement,
-    )
-  )
-    return null;
-  const list = statement.match(
-    /\b(?:binds|recognizes|directly targets)\s+(?:(?:specifically|only|exclusively)\s+)?(?:to\s+)?(?:(?:both|only|exclusively)\s+)?(.+)$/,
-  )?.[1];
-  if (!list) return null;
-  const normalizedList = list
-    .replace(/\s+leading to\b[^.]*$/, "")
-    .replace(/\s+\(bcma\)/g, "");
-  if (expected === 2) {
-    // In label prose, a cell list after “on” can itself contain commas and “and”.
-    // Try each explicit conjunction and require exactly one pair of resolved entities.
-    const resolve = (arm) => {
-      const phrase = arm.replace(/^(?:to\s+)?(?:the\s+)?/, "");
-      const location = phrase.match(/^(.+?)\s+(?:expressed\s+)?(?:on|by)\s+([^.]*)$/);
-      if (!location) return name(phrase);
-      const [, entity, context] = location;
-      if (/\b(?:on|by|binds|recognizes)\b/.test(context) ||
-        !context.split(/,\s*(?:and\s+)?|\s+and\s+/).every((part) =>
-          /(?:\bcells|\btissues|plasmablasts|lymphocytes|cell surface)$/.test(part))) return null;
-      return name(entity);
-    };
-    const candidates = [...normalizedList.matchAll(/\s+and\s+/g)].flatMap((join) => {
-      const left = resolve(normalizedList.slice(0, join.index).replace(/,$/, ""));
-      const right = resolve(normalizedList.slice(join.index + join[0].length));
-      return left && right && left !== right ? [[left, right]] : [];
-    });
-    if (candidates.length === 1) return candidates[0];
-    if (candidates.length > 1) return null;
-  }
-  const arms = normalizedList
-    .replace(/, including [\w -]+(?=,? and |$)/g, "")
-    .split(/,\s*(?:and\s+)?|\s+and\s+|\s*×\s*/);
-  const targetIds = arms.map((arm) =>
-    name(
-      arm
-        .replace(/^(?:to\s+)?(?:the\s+)?/, "")
-        .replace(/\s+expressed (?:on|by) (?:the surface of )?[\w -]+$/, ""),
-    ),
-  );
-  return targetIds.length === expected &&
-    targetIds.every(Boolean) &&
-    unique(targetIds).length === expected
-    ? targetIds
-    : null;
-}
-
-function prepareTargetMatch(drug, targets) {
-  const index = identityIndex(targets);
-  const canonicalId = (id) => index.name(id) || canonical(id).toUpperCase();
-  const related = new Set((drug.proposedTargetIds || []).map(canonicalId));
-  const records = drug.targetEvidence || [];
-  const normalized = records.map((record) => {
-    const raw = (record.rawTargets || []).map((target) => ({ raw: target, ...index.raw(target) }));
-    const explicit = index.name(record.targetName);
-    const complex = targets.find(({ id, subunits }) => id === explicit && subunits?.length);
-    const validComplex =
-      complex &&
-      raw.every(({ raw: t }) =>
-        complex.subunits.some((subunit) => key(subunit) === key(t.approvedSymbol)),
-      );
-    const targetIds = validComplex
-      ? [explicit]
-      : unique(
-          [...(record.targetIds || []).map(canonicalId), ...raw.map(({ id }) => id)].filter(
-            Boolean,
-          ),
-        );
-    const asserted =
-      record.role !== "payload" &&
-      record.role !== "indirect" &&
-      record.allowBindingAssertion &&
-      bindingAssertion(record.text, index.name);
-    if (asserted) {
-      // A drug-level binding claim can explain provider encodings at subunit level.
-      for (const id of asserted) {
-        const entity = targets.find((target) => target.id === id);
-        if (!entity?.subunits?.length) continue;
-        for (const mapping of raw) {
-          if (
-            mapping.basis === "unmapped_identifier" ||
-            !entity.subunits.some((subunit) => key(subunit) === key(mapping.raw.approvedSymbol))
-          )
-            continue;
-          mapping.id = id;
-          mapping.basis = "explicit_complex_binding";
-        }
+  var regulatoryCd3Cd20 = [
+    {
+      drug: {
+        id: "epcoritamab-bysp",
+        name: "epcoritamab-bysp",
+        brand: "Epkinly / Tepkinly",
+        aliases: ["epcoritamab", "GEN3013", "DuoBody-CD3xCD20"],
+        sourceId: "epcoritamab-fda",
+        targetIds: ["CD3", "CD20"],
+        mechanisms: ["Bridges CD3 on T cells and CD20 on B cells, promoting T-cell-mediated killing of CD20-expressing cells."],
+        molecularFormat: "Bispecific antibody",
+        actionType: "T-cell engagement",
+        approval: { agency: "FDA", identifier: "BLA 761324", status: "approved", initialYear: 2023 },
+        regulatoryApprovals: [
+          { agency: "FDA", identifier: "BLA 761324", status: "approved", date: "2023-05-19", url: "https://www.accessdata.fda.gov/scripts/purplebooksearch/index.cfm?blaNo=761324&event=productdetails" },
+          { agency: "EMA", identifier: "EMEA/H/C/005985", status: "approved", date: "2023-09-22", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/tepkinly" }
+        ],
+        verification: "reviewed",
+        updatedAt: "2026-11-12"
+      },
+      source: {
+        id: "epcoritamab-fda",
+        recordId: "761324s003",
+        title: "FDA \xB7 Epkinly prescribing information",
+        url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761324s003lbl.pdf",
+        locator: "Highlights; section 12.1",
+        checkedAt: "2026-11-12",
+        verification: "reviewed"
+      }
+    },
+    {
+      drug: {
+        id: "odronextamab",
+        name: "odronextamab",
+        brand: "Ordspono",
+        aliases: ["REGN1979"],
+        sourceId: "odronextamab-ema",
+        targetIds: ["CD3", "CD20"],
+        mechanisms: ["Binds CD20 on B cells and CD3 on T cells, bringing them together so that T cells can kill the B cells."],
+        molecularFormat: "Bispecific antibody",
+        actionType: "T-cell engagement",
+        approval: { agency: "EMA", identifier: "EMEA/H/C/006215", status: "approved", initialYear: 2024 },
+        regulatoryApprovals: [
+          { agency: "EMA", identifier: "EMEA/H/C/006215", status: "approved", date: "2024-08-22", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/ordspono" }
+        ],
+        verification: "reviewed",
+        updatedAt: "2026-11-12"
+      },
+      source: {
+        id: "odronextamab-ema",
+        recordId: "EMEA/H/C/006215",
+        title: "EMA \xB7 Ordspono EPAR",
+        url: "https://www.ema.europa.eu/en/medicines/human/EPAR/ordspono",
+        locator: "How does Ordspono work?",
+        checkedAt: "2026-11-12",
+        verification: "reviewed"
       }
     }
-    return {
-      ...record,
-      role: asserted ? "direct" : record.role,
-      mappings: raw.map((entry) =>
-        validComplex ? { ...entry, id: explicit, basis: "source_named_complex" } : entry,
-      ),
-      normalizedTargetIds: asserted ? unique([...asserted, ...raw.map(({ id }) => id)]) : targetIds,
-      assertedTargetIds: asserted || undefined,
-      complete: Boolean(asserted || record.complete),
-    };
-  });
-  // Reconcile positive, drug-specific complex evidence with encodings from
-  // other rows for the same drug. Retain evidence explicitly naming a subunit.
-  const adc =
-    /antibody[ -]+drug conjugate|\badc\b/i.test(drug.molecularFormat || "") ||
-    normalized.some((row) => /antibody[ -]+drug conjugate|\badc\b/i.test(row.text || ""));
-  for (const row of normalized) {
-    if (
-      adc &&
-      row.role === "direct" &&
-      !row.complete &&
-      /^(?:INHIBITOR|BLOCKER|ACTIVATOR|AGONIST|ANTAGONIST)$/i.test(row.actionType || "") &&
-      !/\b(?:antigen|antibody (?:binds|recognizes))\b/i.test(row.text || "")
-    )
-      row.role = "unverified";
-  }
-  const namedComplexes = new Set(
-    normalized
-      .filter((row) => row.role === "direct")
-      .flatMap((row) => row.normalizedTargetIds)
-      .filter((id) => targets.some((target) => target.id === id && target.subunits?.length)),
-  );
-  for (const row of normalized) {
-    if (row.complete || row.role !== "direct" || row.sourceType !== "open_targets") continue;
-    for (const mapping of row.mappings) {
-      const complexes = targets.filter(
-        ({ id, subunits }) =>
-          namedComplexes.has(id) &&
-          subunits.some((symbol) => key(symbol) === key(mapping.raw.approvedSymbol)),
-      );
-      if (complexes.length !== 1) continue;
-      // Keep a separately requested subunit distinct; an unrequested
-      // component annotation may instead describe the epitope of this arm.
-      if (
-        mapping.basis === "unmapped_identifier" ||
-        targets.some(({ id }) => id === mapping.id) ||
-        /\b(?:separate|independent)\s+(?:binding|arm|site)\b/i.test(row.text || "")
-      )
-        continue;
-      row.normalizedTargetIds = unique(
-        row.normalizedTargetIds.map((id) => (id === mapping.id ? complexes[0].id : id)),
-      );
-      mapping.id = complexes[0].id;
-      mapping.basis = "drug_specific_complex_evidence";
-    }
-  }
-  const direct = new Set();
-  const complete = [];
-  const actions = new Map();
-  const conflicts = new Set();
-  for (const row of normalized) {
-    for (const id of row.normalizedTargetIds) related.add(id);
-    if (row.role !== "direct") continue;
-    if (row.complete && row.normalizedTargetIds.length)
-      complete.push(new Set(row.assertedTargetIds || row.normalizedTargetIds));
-    for (const id of row.normalizedTargetIds) {
-      direct.add(id);
-      const prior = actions.get(id) || [];
-      const action = row.actionType?.toUpperCase();
-      if (
-        prior.some(
-          (other) =>
-            other.source !== row.sourceType &&
-            ((other.action === "AGONIST" && action === "ANTAGONIST") ||
-              (other.action === "ANTAGONIST" && action === "AGONIST")),
-        )
-      )
-        conflicts.add(id);
-      prior.push({ action, source: row.sourceType });
-      actions.set(id, prior);
-    }
-  }
-  if (!drug.targetEvidence) {
-    for (const value of drug.targetIds || []) {
-      const id = canonicalId(value);
-      related.add(id);
-      if (drug.verification !== "imported") direct.add(id);
-    }
-    // Legacy reviewed catalog rows intentionally enumerate their match scope.
-    if (drug.verification !== "imported" && drug.targetSetComplete !== false && direct.size)
-      complete.push(new Set(direct));
-  }
-  const incompatible = complete.some((scope) => !sameSet(scope, direct));
-  return { direct, related, complete, conflicts, incompatible, evidence: normalized };
-}
-
-function classifyTargetMatch(prepared, targetIds, { allowSingleDirect = false } = {}) {
-  const { direct, related, complete, conflicts, incompatible, evidence } = prepared;
-  const requested = new Set(targetIds);
-  const supported = targetIds.filter((id) => direct.has(id));
-  if (!supported.length && !targetIds.some((id) => related.has(id))) return null;
-  const extra = [...direct].filter((id) => !requested.has(id));
-  const classified = (state, reason) => ({ state, reason, supported, extra });
-  if (targetIds.some((id) => conflicts.has(id)) || (incompatible && supported.length))
-    return classified("conflict", "inconsistent_direct_evidence");
-  if (complete.some((scope) => sameSet(scope, requested)))
-    return classified("verified", "documented_complete_scope");
-  if (supported.length && supported.length < requested.size)
-    return classified("partial", "missing_direct_target_evidence");
-  if (extra.length && supported.length) return classified("other", "additional_direct_targets");
-  if (
-    !supported.length &&
-    evidence.some(
-      (row) =>
-        ["payload", "indirect"].includes(row.role) &&
-        row.normalizedTargetIds.some((id) => requested.has(id)),
-    )
-  )
-    return classified("other", "non_direct_relationship");
-  if (allowSingleDirect && requested.size === 1 && supported.length === 1)
-    return classified("direct", "scope_not_established");
-  return classified(
-    "unverified",
-    supported.length ? "scope_not_established" : "no_direct_evidence",
-  );
-}
-
-return {bindingAssertion,prepareTargetMatch,classifyTargetMatch}})();
-const {checkedAt,targets,sources,drugs,catalog,sampleCatalog,regulatoryCd3Cd20}=(()=>{
-// Source-backed starter corpus, not an exhaustive regulatory database.
-// Dates describe this editorial check, not current commercial availability.
-const checkedAt = "2026-11-10";
-const targets = [
-  {
-    id: "CD3",
-    label: "CD3",
-    kind: "complex",
-    aliases: ["CD3 complex"],
-    sourceId: "blincyto-label",
-  },
-  { id: "CD19", label: "CD19", kind: "protein", aliases: [], sourceId: "blincyto-label" },
-  { id: "CD20", label: "CD20", kind: "protein", aliases: [], sourceId: "lunsumio-label" },
-];
-const sources = [
-  {
-    id: "blincyto-label",
-    recordId: "125557s030",
-    title: "FDA · BLINCYTO prescribing information (2024)",
-    url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/125557s030lbl.pdf",
-    locator: "Highlights; sections 1 and 12.1",
-    checkedAt,
-    verification: "reviewed",
-  },
-  {
-    id: "lunsumio-label",
-    recordId: "761263s010",
-    title: "FDA · LUNSUMIO prescribing information (2026)",
-    url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761263s010lbl.pdf",
-    locator: "Highlights; sections 1 and 12.1",
-    checkedAt,
-    verification: "reviewed",
-  },
-  {
-    id: "columvi-label",
-    recordId: "761309s006",
-    title: "FDA · COLUMVI prescribing information (2026)",
-    url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761309s006lbl.pdf",
-    locator: "Highlights; sections 1 and 12.1",
-    checkedAt,
-    verification: "reviewed",
-  },
-];
-const drugs = [
-  {
-    id: "blinatumomab",
-    name: "blinatumomab",
-    brand: "BLINCYTO",
-    molecularFormat: "Bispecific antibody",
-    actionType: "T-cell engagement",
-    mechanisms: ["Binds CD19 on B cells and CD3 on T cells, promoting T-cell-mediated killing of CD19-expressing cells."],
-    targetIds: ["CD3", "CD19"],
-    sourceId: "blincyto-label",
-    approval: { agency: "FDA", identifier: "BLA 125557", status: "approved", initialYear: 2014 },
-    verification: "reviewed",
-    updatedAt: checkedAt,
-  },
-  {
-    id: "mosunetuzumab-axgb",
-    name: "mosunetuzumab-axgb",
-    brand: "LUNSUMIO",
-    molecularFormat: "Bispecific antibody",
-    actionType: "T-cell engagement",
-    mechanisms: ["Engages CD20 on B cells and CD3 on T cells, inducing T-cell-mediated lysis of CD20-expressing cells."],
-    targetIds: ["CD3", "CD20"],
-    sourceId: "lunsumio-label",
-    approval: { agency: "FDA", identifier: "BLA 761263", status: "approved", initialYear: 2022 },
-    verification: "reviewed",
-    updatedAt: checkedAt,
-  },
-  {
-    id: "glofitamab-gxbm",
-    name: "glofitamab-gxbm",
-    brand: "COLUMVI",
-    molecularFormat: "Bispecific antibody",
-    actionType: "T-cell engagement",
-    mechanisms: ["Engages CD20 on B cells and CD3 on T cells, redirecting T cells to lyse CD20-expressing cells."],
-    targetIds: ["CD3", "CD20"],
-    sourceId: "columvi-label",
-    approval: { agency: "FDA", identifier: "BLA 761309", status: "approved", initialYear: 2023 },
-    verification: "reviewed",
-    updatedAt: checkedAt,
-  },
-];
-const catalog = { targets, sources, drugs };
-
-// The page's reviewed example also illustrates strict single-target matching.
-const cd20Example = [
-  { name: "rituximab", brand: "Rituxan", application: "103705", year: 1997, epar: "mabthera" },
-  { name: "obinutuzumab", brand: "Gazyva", application: "125486", year: 2013, epar: "gazyvaro" },
-  { name: "ofatumumab", brand: "Arzerra / Kesimpta", application: "125326", year: 2009, epar: "kesimpta" },
-  { name: "ocrelizumab", brand: "Ocrevus", application: "761053", year: 2017, epar: "ocrevus" },
-  { name: "ublituximab-xiiy", brand: "Briumvi", application: "761238", year: 2022, epar: "briumvi" },
-];
-
-const sampleCatalog = {
-  targets,
-  drugs: [
-    ...drugs,
-    ...cd20Example.map(({ name, brand, application, year }) => ({
-      id: name,
-      name,
-      brand,
-      targetIds: ["CD20"],
-      mechanisms: ["Antibody-mediated cell killing"],
-      sourceId: `${name}-epar`,
-      approval: {
-        agency: "FDA",
-        identifier: `BLA ${application}`,
-        status: "approved",
-        initialYear: year,
-      },
-      verification: "reviewed",
-      updatedAt: "2026-11-11",
-    })),
-  ],
-  sources: [
-    ...sources,
-    ...cd20Example.map(({ name, epar }) => ({
-      id: `${name}-epar`,
-      title: `EMA · ${name} medicine overview`,
-      url: `https://www.ema.europa.eu/en/medicines/human/EPAR/${epar}`,
-      locator: "How does the medicine work?",
-      checkedAt: "2026-11-11",
-      verification: "reviewed",
-    })),
-  ],
-};
-
-// Independently reviewed regulator records, explicitly dated and separate from live API results.
-const regulatoryCd3Cd20 = [
-  {
-    drug: {
-      id: "epcoritamab-bysp",
-      name: "epcoritamab-bysp",
-      brand: "Epkinly / Tepkinly",
-      aliases: ["epcoritamab", "GEN3013", "DuoBody-CD3xCD20"],
-      sourceId: "epcoritamab-fda",
-      targetIds: ["CD3", "CD20"],
-      mechanisms: ["Bridges CD3 on T cells and CD20 on B cells, promoting T-cell-mediated killing of CD20-expressing cells."],
-      molecularFormat: "Bispecific antibody",
-      actionType: "T-cell engagement",
-      approval: { agency: "FDA", identifier: "BLA 761324", status: "approved", initialYear: 2023 },
-      regulatoryApprovals: [
-        { agency: "FDA", identifier: "BLA 761324", status: "approved", date: "2023-05-19", url: "https://www.accessdata.fda.gov/scripts/purplebooksearch/index.cfm?blaNo=761324&event=productdetails" },
-        { agency: "EMA", identifier: "EMEA/H/C/005985", status: "approved", date: "2023-09-22", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/tepkinly" },
-      ],
-      verification: "reviewed",
-      updatedAt: "2026-11-12",
-    },
-    source: {
-      id: "epcoritamab-fda",
-      recordId: "761324s003",
-      title: "FDA · Epkinly prescribing information",
-      url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761324s003lbl.pdf",
-      locator: "Highlights; section 12.1",
-      checkedAt: "2026-11-12",
-      verification: "reviewed",
-    },
-  },
-  {
-    drug: {
-      id: "odronextamab",
-      name: "odronextamab",
-      brand: "Ordspono",
-      aliases: ["REGN1979"],
-      sourceId: "odronextamab-ema",
-      targetIds: ["CD3", "CD20"],
-      mechanisms: ["Binds CD20 on B cells and CD3 on T cells, bringing them together so that T cells can kill the B cells."],
-      molecularFormat: "Bispecific antibody",
-      actionType: "T-cell engagement",
-      approval: { agency: "EMA", identifier: "EMEA/H/C/006215", status: "approved", initialYear: 2024 },
-      regulatoryApprovals: [
-        { agency: "EMA", identifier: "EMEA/H/C/006215", status: "approved", date: "2024-08-22", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/ordspono" },
-      ],
-      verification: "reviewed",
-      updatedAt: "2026-11-12",
-    },
-    source: {
-      id: "odronextamab-ema",
-      recordId: "EMEA/H/C/006215",
-      title: "EMA · Ordspono EPAR",
-      url: "https://www.ema.europa.eu/en/medicines/human/EPAR/ordspono",
-      locator: "How does Ordspono work?",
-      checkedAt: "2026-11-12",
-      verification: "reviewed",
-    },
-  },
-];
-
-return {checkedAt,targets,sources,drugs,catalog,sampleCatalog,regulatoryCd3Cd20}})();
-const {SearchError,resolveTargets,generateCombinations,searchDrugs}=(()=>{
-
-
-
-
-class SearchError extends Error {
-  constructor(code, details = {}) {
-    super(code);
-    this.code = code;
-    this.details = details;
-  }
-}
-
-const normalize = (value) => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
-function resolveTargets(input, data = catalog) {
-  const tokens = typeof input === "string" ? input.split(/[,，、;；\n×+]+/) : input;
-  if (!Array.isArray(tokens) || tokens.some((v) => typeof v !== "string"))
-    throw new SearchError("invalid_targets");
-  if (tokens.length > 32 || tokens.some((v) => v.length > 100))
-    throw new SearchError("too_many_targets");
-  const values = tokens.map((v) => v.trim()).filter(Boolean);
-  if (!values.length) throw new SearchError("empty_targets");
-  const resolved = [];
-  for (const value of values) {
-    const exact = data.targets.filter((t) => targetNameKey(t.id) === targetNameKey(value));
-    const key = canonicalTargetKey(value);
-    const matches = exact.length ? exact : data.targets.filter((t) =>
-      [t.id, t.label, ...t.aliases].some((a) => canonicalTargetKey(a) === key),
-    );
-    if (!matches.length) throw new SearchError("unknown_target", { input: value });
-    if (matches.length > 1)
-      throw new SearchError("ambiguous_target", {
-        input: value,
-        candidates: matches.map((t) => t.id),
-      });
-    if (!resolved.some((t) => t.id === matches[0].id)) resolved.push(matches[0]);
-  }
-  if (resolved.length > 8) throw new SearchError("too_many_targets");
-  return resolved.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
-}
-
-function generateCombinations(targets) {
-  if (!Array.isArray(targets) || !targets.length || targets.length > 8)
-    throw new SearchError("invalid_targets");
-  const result = [];
-  for (let mask = 1; mask < 2 ** targets.length; mask++) {
-    const targetIds = targets.filter((_, i) => mask & (1 << i)).map((t) => t.id);
-    result.push({ key: targetIds.join("|"), targetIds });
-  }
-  return result.sort((a, b) => a.targetIds.length - b.targetIds.length);
-}
-
-function searchDrugs(input, data = catalog) {
-  if (!input || typeof input !== "object" || Array.isArray(input))
-    throw new SearchError("invalid_request");
-  const { matchMode = "contains", agency = "all", query = "", verification = "all" } = input;
-  if (
-    !["contains", "exact", "recorded_exact", "verified_scope"].includes(matchMode) ||
-    !["all", "FDA", "EMA", "NMPA"].includes(agency) ||
-    !["all", "reviewed", "verified"].includes(verification) ||
-    typeof query !== "string" ||
-    query.length > 200
-  )
-    throw new SearchError("invalid_filters");
-  const resolvedTargets = resolveTargets(input.targets, data);
-  const available = data.drugs.filter(
-    (d) =>
-      (d.approval.status === "approved" || (input.includeClinical && d.clinicalStage)) &&
-      ["reviewed", "verified", "imported"].includes(d.verification) &&
-      (agency === "all" || d.approval.agency === agency) &&
-      (verification === "all" || d.verification === verification) &&
-      normalize(`${d.name} ${d.brand}`).includes(normalize(query)),
-  );
-  const evidenceMode =
-    matchMode === "verified_scope" ||
-    (matchMode === "recorded_exact" && data.targetEvidenceMatching);
-  const prepared = evidenceMode
-    ? available.map((drug) => [drug, prepareTargetMatch(drug, data.targets)])
-    : [];
-  const combinations = generateCombinations(resolvedTargets).map((combo) => ({
-    ...combo,
-    ...(evidenceMode
-      ? (() => {
-          const assessed = prepared.flatMap(([drug, record]) => {
-            const match = classifyTargetMatch(record, combo.targetIds, {
-              allowSingleDirect: matchMode === "verified_scope" && combo.targetIds.length === 1 &&
-                !resolvedTargets.find(({ id }) => id === combo.targetIds[0])?.subunits?.length,
-            });
-            return match ? [{ drugId: drug.id, ...match }] : [];
-          });
-          return {
-            matches: assessed
-              .filter(({ state }) => state === "verified" || state === "direct")
-              .map(({ drugId, state }) => ({ drugId, matchType: state === "verified" ? "exact" : "direct" })),
-            candidates: assessed.filter(({ state }) => state !== "verified" && state !== "direct"),
-          };
-        })()
-      : {
-          matches: available
-            .filter(
-              (d) =>
-                combo.targetIds.every((id) => d.targetIds.includes(id)) &&
-                (combo.targetIds.length === 1 ||
-                  !d.reportedTargetSets ||
-                  d.reportedTargetSets.some((set) =>
-                    combo.targetIds.every((id) => set.includes(id)),
-                  )) &&
-                (matchMode !== "recorded_exact" ||
-                  (d.targetIds.length === combo.targetIds.length &&
-                    (combo.targetIds.length === 1 || d.targetSetComplete !== false))) &&
-                (matchMode !== "exact" ||
-                  (d.targetSetComplete !== false && d.targetIds.length === combo.targetIds.length)),
-            )
-            .map((d) => ({
-              drugId: d.id,
-              matchType:
-                d.targetSetComplete === false
-                  ? "reported"
-                  : d.targetIds.length === combo.targetIds.length
-                    ? "exact"
-                    : "superset",
-            })),
-        }),
-  }));
-  const ids = new Set(combinations.flatMap((c) => c.matches.map((m) => m.drugId)));
-  return {
-    resolvedTargets,
-    combinations,
-    drugs: available.filter((d) => ids.has(d.id)),
-    sources: data.sources,
-    sourceStatus: { FDA: "partial", EMA: "not_connected", NMPA: "not_connected" },
-    dataAsOf: data.sources.map((s) => s.checkedAt).sort()[0] || null,
-  };
-}
-
-return {SearchError,resolveTargets,generateCombinations,searchDrugs}})();
-const {core,collect}=(()=>{
-
-
-const core = (x) => x.toLowerCase().replace(/mab-[a-z]{4}$/, "mab");
-function collect(term, remote = {}) {
-  const wanted = term.split("×").map(canonicalTargetKey);
-  const extra = ["tecvayli", "elrexfio"].map((slug, i) => ({
-    drug: {
-      name: ["teclistamab", "elranatamab"][i],
-      brand: slug,
-      targetIds: ["BCMA", "CD3"],
-      sourceId: slug,
-      mechanisms: ["BCMA × CD3 · T-cell engagement"],
-      approval: { agency: "EMA", status: "approved" },
-    },
-    source: {
-      id: slug,
-      title: "EMA · SmPC §5.1",
-      url:
-        "https://www.ema.europa.eu/en/documents/product-information/" +
-        slug +
-        "-epar-product-information_en.pdf",
-    },
-  }));
-  const pairs = [...regulatoryCd3Cd20, ...extra];
-  const sources = [
-    ...sampleCatalog.sources,
-    ...pairs.map((x) => x.source),
-    ...(remote.sources || []),
   ];
-  const rows = new Map();
-  for (const d of [
-    ...sampleCatalog.drugs,
-    ...pairs.map((x) => x.drug),
-    ...(remote.drugs || []),
-  ]) {
-    const ids = d.targetIds.map(canonicalTargetKey),
-      count = wanted.filter((x) => ids.includes(x)).length;
-    if (!count) continue;
-    const key = core(d.name),
-      s = sources.find((x) => x.id === d.sourceId);
-    const trusted =
-      !!s && !d.sourceId.startsWith("ot-") && s.verification !== "imported";
-    if (rows.has(key) && trusted) continue;
-    if (rows.has(key) && !trusted && rows.get(key).trusted) {
-      rows.get(key).additional = s;
-      continue;
-    }
-    const tags = trusted
-      ? ids.includes("cd3")
-        ? ["BsAb", "TCE"]
-        : ["mAb"]
-      : [d.molecularFormat || "待核实"];
-    if (!trusted && /\bantibody.drug conjugate\b/i.test(d.mechanisms.join(" ")))
-      tags.push("ADC");
-    const match =
-      count < wanted.length
-        ? "部分匹配"
-        : !trusted
-          ? "待核实"
-          : ids.length === wanted.length
-            ? "完全匹配"
-            : "包含全部";
-    rows.set(trusted ? key : d.id || d.sourceId, {
-      ...d,
-      key,
-      s,
-      trusted,
-      tags,
-      match,
-      agency: trusted ? d.approval.agency : "待核实",
-    });
-  }
-  const order = ["完全匹配", "包含全部", "待核实", "部分匹配"];
-  return [...rows.values()].sort(
-    (a, b) =>
-      order.indexOf(a.match) - order.indexOf(b.match) ||
-      a.name.localeCompare(b.name),
-  );
-}
 
-return {core,collect}})();
-const $ = (s) => document.querySelector(s),
-  out = $("#result"),
-  esc = (x) =>
-    String(x ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;"),
-  enc = encodeURIComponent;
-const link = (u, t) =>
-  /^https:\/\/(www\.accessdata\.fda\.gov|www\.ema\.europa\.eu|platform\.opentargets\.org|europepmc\.org|www\.uniprot\.org|clinicaltrials\.gov|www\.ebi\.ac\.uk|www\.genenames\.org)\//.test(
-    u,
-  )
-    ? '<a target="_blank" rel="noopener noreferrer" href="' +
-      esc(u) +
-      '">' +
-      esc(t) +
-      " ↗</a>"
-    : "";
-const file = location.protocol === "file:",
-  keys = ["drugs", "bio", "papers", "drugs"];
-let term = "CD20×CD3",
-  data = {},
-  tab = 0,
-  rows = [],
-  selected,
-  controller,
-  stamp = "本地参考目录",
-  filters = {},
-  cache = new Map(),
-  scrolls = {};
-const page = (k, q) => {
-  const path = "api/" + k + "?q=" + enc(q);
-  if (!cache.has(path))
-    cache.set(
-      path,
-      fetch(path, { signal: controller.signal }).then(async (r) => {
-        const v = await r.json();
-        if (!r.ok) throw Error(v.error || r.status);
-        return v;
-      }),
-    );
-  return cache.get(path);
-};
-const overview = (id) =>
-  link(
-    "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" +
-      id.replace(/\D/g, ""),
-    "Application Overview",
+  // src/display.js
+  var ingredientKey = (name) => name.toLowerCase().trim().replace(/-[a-z]{4}$/, "").replace(
+    / (hydrochloride|mesylate|maleate|dimaleate|tosylate|dihydrochloride|sodium|potassium|monohydrate)$/i,
+    ""
   );
-const clean = (x) =>
-  x
-    .normalize("NFKC")
-    .trim()
-    .replace(/[‐‑–—]/g, "-")
-    .replace(/\s*[+,，×]\s*/g, "×");
-$("#hint").textContent = file
-  ? "离线目录 · CD20、CD19、BCMA、CD3 及 CD20 示例。完整检索请使用网关。"
-  : "仅限公开靶点，最多 3 个，用 × 分隔。检索词将发送至外部数据库。";
-$("#q").oninput = () => $("#q").setCustomValidity("");
-$("form").onsubmit = (e) => {
-  e.preventDefault();
-  const parts = clean($("#q").value)
-    .split("×")
-    .map((x) => canonicalAlias(x.trim()).toUpperCase());
-  if (
-    parts.length > 3 ||
-    parts.some(
-      (x) => !(/^[A-Z0-9][A-Z0-9-]{0,19}$/.test(x) || x === "CLDN18.2"),
-    )
-  ) {
-    $("#q").setCustomValidity("请输入基因符号或已支持的别名");
-    $("#q").reportValidity();
-    return;
+
+  // src/target-aliases.js
+  var targetNameKey = (value) => String(value ?? "").normalize("NFKC").trim().replace(/[‐‑‒–—−]/g, "-").replace(/\s+/g, " ").toLowerCase();
+  var aliases = /* @__PURE__ */ new Map([
+    ["cd20", "MS4A1"],
+    ["her2", "ERBB2"],
+    ["her-2", "ERBB2"],
+    ["cd8\u03B1", "CD8A"],
+    ["cd8-alpha", "CD8A"],
+    ["claudin18.2", "CLDN18.2"],
+    ["pdl1", "CD274"],
+    ["cd123", "IL3RA"],
+    ["pd-l1", "CD274"],
+    ["pd-1", "PDCD1"],
+    ["pd1", "PDCD1"],
+    ["bcma", "TNFRSF17"],
+    ["b-cell maturation antigen", "TNFRSF17"],
+    ["cd3 receptor", "CD3"],
+    ["tl1a", "TNFSF15"],
+    ["4-1bb", "TNFRSF9"]
+  ]);
+  var canonicalAlias = (value) => aliases.get(targetNameKey(value)) || value;
+  var canonicalTargetKey = (value) => targetNameKey(canonicalAlias(value));
+  function targetSearchAliases(value) {
+    const key = canonicalTargetKey(value);
+    return [.../* @__PURE__ */ new Set([targetNameKey(value), key, ...[...aliases].filter(([, canonical]) => targetNameKey(canonical) === key).map(([alias]) => alias)])].filter(Boolean);
   }
-  term = [...new Set(parts)].join("×");
-  controller?.abort();
-  controller = new AbortController();
-  const c = controller;
-  filters = {};
-  cache = new Map();
-  scrolls = {};
-  selected = null;
-  tab = 0;
-  stamp = file ? "离线目录" : new Date().toLocaleString();
-  data = file && term === "MS4A1" ? { ...example } : {};
-  if (file && data.drugs) stamp = "CD20 快照 · 2026-12-26";
-  render();
-  if (!file)
-    for (const k of ["drugs", "bio", "papers"])
-      page(k, term)
-        .catch((e) => ({ error: e.message }))
-        .then((v) => {
-          if (c === controller) {
-            data[k] = v;
-            if (keys[tab] === k) render();
+
+  // src/target-match.js
+  var unique = (items) => [...new Set(items)];
+  var sameSet = (left, right) => left.size === right.size && [...left].every((id) => right.has(id));
+  function identityIndex(targets2) {
+    const ids = /* @__PURE__ */ new Map();
+    const names = /* @__PURE__ */ new Map();
+    const add = (index, value, target) => {
+      if (!value) return;
+      const label = canonicalTargetKey(value);
+      if (!index.has(label)) index.set(label, /* @__PURE__ */ new Set());
+      index.get(label).add(target.id);
+    };
+    for (const target of targets2) {
+      if (target.resolutionStatus && target.resolutionStatus !== "resolved") continue;
+      for (const value of [
+        target.canonicalId,
+        target.ensemblId,
+        target.hgncId,
+        ...target.ensemblIds || [],
+        ...target.uniprotIds || []
+      ])
+        add(ids, value, target);
+      for (const value of [
+        target.id,
+        target.geneSymbol,
+        target.label,
+        target.canonicalName,
+        ...target.aliases || [],
+        ...target.synonyms || []
+      ])
+        add(names, value, target);
+    }
+    const lookup = (index, value) => {
+      const hits = index.get(canonicalTargetKey(value));
+      return hits?.size === 1 ? [...hits][0] : null;
+    };
+    return {
+      name: (value) => lookup(names, value),
+      raw: (raw) => {
+        const id = raw.id?.replace(/^(ENSG\d+)\.\d+$/, "$1");
+        const stable = lookup(ids, id);
+        const symbol = lookup(names, raw.approvedSymbol);
+        if (stable)
+          return {
+            id: stable,
+            basis: "stable_identifier",
+            ...symbol && stable !== symbol ? { alternateSymbolId: symbol } : {}
+          };
+        const target = targets2.find((item) => item.id === symbol);
+        if (id && /^ENSG\d+$/.test(id) && (target?.ensemblId || target?.ensemblIds?.length))
+          return { id, basis: "unmapped_identifier" };
+        return {
+          id: symbol || (canonicalTargetKey(raw.approvedSymbol || id) || "").toUpperCase(),
+          basis: symbol ? "entity_alias" : "unmapped_identity"
+        };
+      }
+    };
+  }
+  function bindingAssertion(text, name) {
+    const statement = targetNameKey(text).replace(/\.$/, "");
+    const arity = statement.match(/\b(monospecific|bispecific|trispecific|tetraspecific)\b/);
+    const expected = { monospecific: 1, bispecific: 2, trispecific: 3, tetraspecific: 4 }[arity?.[1]] || (/\b(?:binds|recognizes)\s+(?:specifically\s+)?(?:only|exclusively)\s+(?:to\s+)?/.test(
+      statement
+    ) ? 1 : 0);
+    if (!expected || /\b(not|neither|only predicted|may|might|could|designed to|putative|potentially|payload)\b/.test(
+      statement
+    ))
+      return null;
+    const list = statement.match(
+      /\b(?:binds|recognizes|directly targets)\s+(?:(?:specifically|only|exclusively)\s+)?(?:to\s+)?(?:(?:both|only|exclusively)\s+)?(.+)$/
+    )?.[1];
+    if (!list) return null;
+    const normalizedList = list.replace(/\s+leading to\b[^.]*$/, "").replace(/\s+\(bcma\)/g, "");
+    if (expected === 2) {
+      const resolve = (arm) => {
+        const phrase = arm.replace(/^(?:to\s+)?(?:the\s+)?/, "");
+        const location = phrase.match(/^(.+?)\s+(?:expressed\s+)?(?:on|by)\s+([^.]*)$/);
+        if (!location) return name(phrase);
+        const [, entity, context] = location;
+        if (/\b(?:on|by|binds|recognizes)\b/.test(context) || !context.split(/,\s*(?:and\s+)?|\s+and\s+/).every((part) => /(?:\bcells|\btissues|plasmablasts|lymphocytes|cell surface)$/.test(part))) return null;
+        return name(entity);
+      };
+      const candidates = [...normalizedList.matchAll(/\s+and\s+/g)].flatMap((join) => {
+        const left = resolve(normalizedList.slice(0, join.index).replace(/,$/, ""));
+        const right = resolve(normalizedList.slice(join.index + join[0].length));
+        return left && right && left !== right ? [[left, right]] : [];
+      });
+      if (candidates.length === 1) return candidates[0];
+      if (candidates.length > 1) return null;
+    }
+    const arms = normalizedList.replace(/, including [\w -]+(?=,? and |$)/g, "").split(/,\s*(?:and\s+)?|\s+and\s+|\s*×\s*/);
+    const targetIds = arms.map(
+      (arm) => name(
+        arm.replace(/^(?:to\s+)?(?:the\s+)?/, "").replace(/\s+expressed (?:on|by) (?:the surface of )?[\w -]+$/, "")
+      )
+    );
+    return targetIds.length === expected && targetIds.every(Boolean) && unique(targetIds).length === expected ? targetIds : null;
+  }
+  function prepareTargetMatch(drug, targets2) {
+    const index = identityIndex(targets2);
+    const canonicalId = (id) => index.name(id) || canonicalTargetKey(id).toUpperCase();
+    const related = new Set((drug.proposedTargetIds || []).map(canonicalId));
+    const records = drug.targetEvidence || [];
+    const normalized = records.map((record) => {
+      const raw = (record.rawTargets || []).map((target) => ({ raw: target, ...index.raw(target) }));
+      const explicit = index.name(record.targetName);
+      const complex = targets2.find(({ id, subunits }) => id === explicit && subunits?.length);
+      const validComplex = complex && raw.every(
+        ({ raw: t }) => complex.subunits.some((subunit) => targetNameKey(subunit) === targetNameKey(t.approvedSymbol))
+      );
+      const targetIds = validComplex ? [explicit] : unique(
+        [...(record.targetIds || []).map(canonicalId), ...raw.map(({ id }) => id)].filter(
+          Boolean
+        )
+      );
+      const asserted = record.role !== "payload" && record.role !== "indirect" && record.allowBindingAssertion && bindingAssertion(record.text, index.name);
+      if (asserted) {
+        for (const id of asserted) {
+          const entity = targets2.find((target) => target.id === id);
+          if (!entity?.subunits?.length) continue;
+          for (const mapping of raw) {
+            if (mapping.basis === "unmapped_identifier" || !entity.subunits.some((subunit) => targetNameKey(subunit) === targetNameKey(mapping.raw.approvedSymbol)))
+              continue;
+            mapping.id = id;
+            mapping.basis = "explicit_complex_binding";
           }
-        });
-};
-function documentList(docs) {
-  return docs
-    .map(
-      (d) =>
-        '<div class="doc">' +
-        link(d.url, d.type) +
-        (d.token
-          ? '<button data-token="' + esc(d.token) + '">定位原文</button>'
-          : "") +
-        (d.children?.length
-          ? documentList(d.children)
-          : /TOC\.html/i.test(d.url)
-            ? "<small>请打开原目录核对文件</small>"
-            : "") +
-        "</div>",
-    )
-    .join("");
-}
-function locate(el) {
-  el.querySelectorAll("[data-token]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        b.disabled = true;
-        b.textContent = "解析中…";
-        try {
-          const v = await page("pdf", b.dataset.token),
-            url = b.parentNode.querySelector("a").href.split("#")[0];
-          b.outerHTML =
-            "<details open><summary>" +
-            (!v.text
-              ? "正文不可提取"
-              : v.hits.length +
-                " 处命中 · 请核读上下文，章节为推测，不能据此认定产品方法") +
-            '</summary><div class="hits">' +
-            v.hits
-              .map(
-                (h) =>
-                  "<p>" +
-                  link(url + "#page=" + h.page, "PDF " + h.page) +
-                  " " +
-                  esc(h.section) +
-                  "<br>" +
-                  esc(h.line) +
-                  "</p>",
-              )
-              .join("") +
-            "</div></details>";
-        } catch {
-          b.textContent = "无法解析，请查原文";
         }
+      }
+      return {
+        ...record,
+        role: asserted ? "direct" : record.role,
+        mappings: raw.map(
+          (entry) => validComplex ? { ...entry, id: explicit, basis: "source_named_complex" } : entry
+        ),
+        normalizedTargetIds: asserted ? unique([...asserted, ...raw.map(({ id }) => id)]) : targetIds,
+        assertedTargetIds: asserted || void 0,
+        complete: Boolean(asserted || record.complete)
+      };
+    });
+    const adc = /antibody[ -]+drug conjugate|\badc\b/i.test(drug.molecularFormat || "") || normalized.some((row) => /antibody[ -]+drug conjugate|\badc\b/i.test(row.text || ""));
+    for (const row of normalized) {
+      if (adc && row.role === "direct" && !row.complete && /^(?:INHIBITOR|BLOCKER|ACTIVATOR|AGONIST|ANTAGONIST)$/i.test(row.actionType || "") && !/\b(?:antigen|antibody (?:binds|recognizes))\b/i.test(row.text || ""))
+        row.role = "unverified";
+    }
+    const namedComplexes = new Set(
+      normalized.filter((row) => row.role === "direct").flatMap((row) => row.normalizedTargetIds).filter((id) => targets2.some((target) => target.id === id && target.subunits?.length))
+    );
+    for (const row of normalized) {
+      if (row.complete || row.role !== "direct" || row.sourceType !== "open_targets") continue;
+      for (const mapping of row.mappings) {
+        const complexes = targets2.filter(
+          ({ id, subunits }) => namedComplexes.has(id) && subunits.some((symbol) => targetNameKey(symbol) === targetNameKey(mapping.raw.approvedSymbol))
+        );
+        if (complexes.length !== 1) continue;
+        if (mapping.basis === "unmapped_identifier" || targets2.some(({ id }) => id === mapping.id) || /\b(?:separate|independent)\s+(?:binding|arm|site)\b/i.test(row.text || ""))
+          continue;
+        row.normalizedTargetIds = unique(
+          row.normalizedTargetIds.map((id) => id === mapping.id ? complexes[0].id : id)
+        );
+        mapping.id = complexes[0].id;
+        mapping.basis = "drug_specific_complex_evidence";
+      }
+    }
+    const direct = /* @__PURE__ */ new Set();
+    const complete = [];
+    const actions = /* @__PURE__ */ new Map();
+    const conflicts = /* @__PURE__ */ new Set();
+    for (const row of normalized) {
+      for (const id of row.normalizedTargetIds) related.add(id);
+      if (row.role !== "direct") continue;
+      if (row.complete && row.normalizedTargetIds.length)
+        complete.push(new Set(row.assertedTargetIds || row.normalizedTargetIds));
+      for (const id of row.normalizedTargetIds) {
+        direct.add(id);
+        const prior = actions.get(id) || [];
+        const action = row.actionType?.toUpperCase();
+        if (prior.some(
+          (other) => other.source !== row.sourceType && (other.action === "AGONIST" && action === "ANTAGONIST" || other.action === "ANTAGONIST" && action === "AGONIST")
+        ))
+          conflicts.add(id);
+        prior.push({ action, source: row.sourceType });
+        actions.set(id, prior);
+      }
+    }
+    if (!drug.targetEvidence) {
+      for (const value of drug.targetIds || []) {
+        const id = canonicalId(value);
+        related.add(id);
+        if (drug.verification !== "imported") direct.add(id);
+      }
+      if (drug.verification !== "imported" && drug.targetSetComplete !== false && direct.size)
+        complete.push(new Set(direct));
+    }
+    const incompatible = complete.some((scope) => !sameSet(scope, direct));
+    return { direct, related, complete, conflicts, incompatible, evidence: normalized };
+  }
+  function classifyTargetMatch(prepared, targetIds, { allowSingleDirect = false } = {}) {
+    const { direct, related, complete, conflicts, incompatible, evidence } = prepared;
+    const requested = new Set(targetIds);
+    const supported = targetIds.filter((id) => direct.has(id));
+    if (!supported.length && !targetIds.some((id) => related.has(id))) return null;
+    const extra = [...direct].filter((id) => !requested.has(id));
+    const classified = (state, reason) => ({ state, reason, supported, extra });
+    if (targetIds.some((id) => conflicts.has(id)) || incompatible && supported.length)
+      return classified("conflict", "inconsistent_direct_evidence");
+    if (complete.some((scope) => sameSet(scope, requested)))
+      return classified("verified", "documented_complete_scope");
+    if (supported.length && supported.length < requested.size)
+      return classified("partial", "missing_direct_target_evidence");
+    if (extra.length && supported.length) return classified("other", "additional_direct_targets");
+    if (!supported.length && evidence.some(
+      (row) => ["payload", "indirect"].includes(row.role) && row.normalizedTargetIds.some((id) => requested.has(id))
+    ))
+      return classified("other", "non_direct_relationship");
+    if (allowSingleDirect && requested.size === 1 && supported.length === 1)
+      return classified("direct", "scope_not_established");
+    return classified(
+      "unverified",
+      supported.length ? "scope_not_established" : "no_direct_evidence"
+    );
+  }
+
+  // src/search.js
+  var SearchError = class extends Error {
+    constructor(code, details = {}) {
+      super(code);
+      this.code = code;
+      this.details = details;
+    }
+  };
+  var normalize = (value) => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+  function resolveTargets(input, data2 = catalog) {
+    const tokens = typeof input === "string" ? input.split(/[,，、;；\n×+]+/) : input;
+    if (!Array.isArray(tokens) || tokens.some((v) => typeof v !== "string"))
+      throw new SearchError("invalid_targets");
+    if (tokens.length > 32 || tokens.some((v) => v.length > 100))
+      throw new SearchError("too_many_targets");
+    const values = tokens.map((v) => v.trim()).filter(Boolean);
+    if (!values.length) throw new SearchError("empty_targets");
+    const resolved = [];
+    for (const value of values) {
+      const exact = data2.targets.filter((t) => targetNameKey(t.id) === targetNameKey(value));
+      const key = canonicalTargetKey(value);
+      const matches = exact.length ? exact : data2.targets.filter(
+        (t) => [t.id, t.label, ...t.aliases].some((a) => canonicalTargetKey(a) === key)
+      );
+      if (!matches.length) throw new SearchError("unknown_target", { input: value });
+      if (matches.length > 1)
+        throw new SearchError("ambiguous_target", {
+          input: value,
+          candidates: matches.map((t) => t.id)
+        });
+      if (!resolved.some((t) => t.id === matches[0].id)) resolved.push(matches[0]);
+    }
+    if (resolved.length > 8) throw new SearchError("too_many_targets");
+    return resolved.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+  }
+  function generateCombinations(targets2) {
+    if (!Array.isArray(targets2) || !targets2.length || targets2.length > 8)
+      throw new SearchError("invalid_targets");
+    const result = [];
+    for (let mask = 1; mask < 2 ** targets2.length; mask++) {
+      const targetIds = targets2.filter((_, i) => mask & 1 << i).map((t) => t.id);
+      result.push({ key: targetIds.join("|"), targetIds });
+    }
+    return result.sort((a, b) => a.targetIds.length - b.targetIds.length);
+  }
+  function searchDrugs(input, data2 = catalog) {
+    if (!input || typeof input !== "object" || Array.isArray(input))
+      throw new SearchError("invalid_request");
+    const { matchMode = "contains", agency = "all", query: query2 = "", verification = "all" } = input;
+    if (!["contains", "exact", "recorded_exact", "verified_scope"].includes(matchMode) || !["all", "FDA", "EMA", "NMPA"].includes(agency) || !["all", "reviewed", "verified"].includes(verification) || typeof query2 !== "string" || query2.length > 200)
+      throw new SearchError("invalid_filters");
+    const resolvedTargets = resolveTargets(input.targets, data2);
+    const available = data2.drugs.filter(
+      (d) => (d.approval.status === "approved" || input.includeClinical && d.clinicalStage) && ["reviewed", "verified", "imported"].includes(d.verification) && (agency === "all" || d.approval.agency === agency) && (verification === "all" || d.verification === verification) && normalize(`${d.name} ${d.brand}`).includes(normalize(query2))
+    );
+    const evidenceMode = matchMode === "verified_scope" || matchMode === "recorded_exact" && data2.targetEvidenceMatching;
+    const prepared = evidenceMode ? available.map((drug) => [drug, prepareTargetMatch(drug, data2.targets)]) : [];
+    const combinations = generateCombinations(resolvedTargets).map((combo) => ({
+      ...combo,
+      ...evidenceMode ? (() => {
+        const assessed = prepared.flatMap(([drug, record]) => {
+          const match = classifyTargetMatch(record, combo.targetIds, {
+            allowSingleDirect: matchMode === "verified_scope" && combo.targetIds.length === 1 && !resolvedTargets.find(({ id }) => id === combo.targetIds[0])?.subunits?.length
+          });
+          return match ? [{ drugId: drug.id, ...match }] : [];
+        });
+        return {
+          matches: assessed.filter(({ state }) => state === "verified" || state === "direct").map(({ drugId, state }) => ({ drugId, matchType: state === "verified" ? "exact" : "direct" })),
+          candidates: assessed.filter(({ state }) => state !== "verified" && state !== "direct")
+        };
+      })() : {
+        matches: available.filter(
+          (d) => combo.targetIds.every((id) => d.targetIds.includes(id)) && (combo.targetIds.length === 1 || !d.reportedTargetSets || d.reportedTargetSets.some(
+            (set) => combo.targetIds.every((id) => set.includes(id))
+          )) && (matchMode !== "recorded_exact" || d.targetIds.length === combo.targetIds.length && (combo.targetIds.length === 1 || d.targetSetComplete !== false)) && (matchMode !== "exact" || d.targetSetComplete !== false && d.targetIds.length === combo.targetIds.length)
+        ).map((d) => ({
+          drugId: d.id,
+          matchType: d.targetSetComplete === false ? "reported" : d.targetIds.length === combo.targetIds.length ? "exact" : "superset"
+        }))
+      }
+    }));
+    const ids = new Set(combinations.flatMap((c) => c.matches.map((m) => m.drugId)));
+    return {
+      resolvedTargets,
+      combinations,
+      drugs: available.filter((d) => ids.has(d.id)),
+      sources: data2.sources,
+      sourceStatus: { FDA: "partial", EMA: "not_connected", NMPA: "not_connected" },
+      dataAsOf: data2.sources.map((s) => s.checkedAt).sort()[0] || null
+    };
+  }
+
+  // src/online.js
+  var openTargetsEndpoint = "https://api.platform.opentargets.org/api/v4/graphql";
+  var normalize2 = (s) => s.normalize("NFKC").trim().toLowerCase();
+  function parseTargetInput(input) {
+    const tokens = typeof input === "string" ? input.split(/[,，、;；\n×+]+/) : input;
+    if (!Array.isArray(tokens) || tokens.some((v) => typeof v !== "string"))
+      throw new SearchError("invalid_targets");
+    if (tokens.length > 32 || tokens.some((v) => v.length > 100))
+      throw new SearchError("too_many_targets");
+    const values = [
+      ...new Map(tokens.map((v) => [normalize2(v), v.normalize("NFKC").trim()])).values()
+    ].filter(Boolean);
+    if (!values.length) throw new SearchError("empty_targets");
+    if (values.length > 8) throw new SearchError("too_many_targets");
+    return values;
+  }
+  async function graphql(query2, variables, fetcher, signal) {
+    const response = await fetcher(openTargetsEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: query2, variables }),
+      signal,
+      redirect: "manual"
+    });
+    if (!response.ok) throw new SearchError("upstream_unavailable", { status: response.status });
+    const payload = await response.json();
+    if (payload?.errors?.length)
+      throw new SearchError("upstream_unavailable", { reason: "graphql_errors" });
+    if (!payload?.data || typeof payload.data !== "object")
+      throw new Error("unexpected_graphql_response");
+    return payload.data;
+  }
+  async function resolveHit(hits, value, fetcher, signal) {
+    const key = normalize2(value);
+    const exact = hits.filter((hit) => [hit.id, hit.name].some((name) => normalize2(name) === key));
+    if (exact.length === 1) return exact[0];
+    if (exact.length || !hits.length) return null;
+    const fields = hits.map((_, index) => `$id${index}: String!`).join(", ");
+    const selections = hits.map(
+      (_, index) => `
+    t${index}: target(ensemblId: $id${index}) {
+      approvedName symbolSynonyms { label } nameSynonyms { label }
+    }
+  `
+    ).join("\n");
+    const variables = Object.fromEntries(hits.map((hit, index) => [`id${index}`, hit.id]));
+    const aliases2 = await graphql(
+      `query TargetAliases(${fields}) { ${selections} }`,
+      variables,
+      fetcher,
+      signal
+    );
+    const matches = hits.filter((_, index) => {
+      const item = aliases2[`t${index}`];
+      if (!item) return false;
+      const names = [...item.symbolSynonyms || [], ...item.nameSynonyms || []].map(
+        ({ label }) => label
+      );
+      return [item.approvedName, ...names].some((name) => name && normalize2(name) === key);
+    });
+    return matches.length === 1 ? matches[0] : null;
+  }
+  function mergeEvidence(...groups) {
+    return [...new Map(groups.flatMap((group) => group || []).map((row) => [JSON.stringify(row), row])).values()];
+  }
+  function curatedTargetEvidence(drug) {
+    return drug.targetEvidence || (drug.verification === "reviewed" ? [{
+      sourceType: "reviewed_regulatory",
+      sourceId: drug.sourceId,
+      role: "direct",
+      targetIds: drug.targetIds,
+      complete: drug.targetSetComplete !== false
+    }] : []);
+  }
+  function openTargetsRole(row) {
+    const statement = row.mechanismOfAction;
+    if (/\b(?:payload|cytotoxic warhead)\b/i.test(statement)) return "payload";
+    if (/\b(?:downstream|indirect)\b/i.test(statement)) return "indirect";
+    if (/\b(?:not|may|might|designed to)\b/i.test(statement)) return "unverified";
+    if (/\b(?:binds|recognizes)\b/i.test(statement))
+      return "direct";
+    return /^(?:AGONIST|ANTAGONIST|INHIBITOR|BLOCKER|ACTIVATOR|BINDING AGENT|ANTIBODY)$/i.test(row.actionType || "") ? "direct" : "unverified";
+  }
+  async function searchOnline(input, { fetcher = fetch, signal = AbortSignal.timeout(25e3), resolvedTargets, discoveryTargets = [] } = {}) {
+    const values = parseTargetInput(input.targets);
+    const resolved = resolvedTargets || await Promise.all(
+      values.map(async (value) => {
+        if (["cd3", "cd3 complex"].includes(normalize2(value))) return catalog.targets[0];
+        const requested = Object.hasOwn(input.resolutions || {}, value) ? input.resolutions[value] : value;
+        const lookup = canonicalAlias(requested);
+        const data3 = await graphql(
+          `
+            query FindTarget($q: String!) {
+              search(queryString: $q, entityNames: ["target"], page: { index: 0, size: 8 }) {
+                hits {
+                  id
+                  name
+                  description
+                }
+              }
+            }
+          `,
+          { q: lookup },
+          fetcher,
+          signal
+        );
+        const hits = data3.search.hits;
+        const chosen = await resolveHit(hits, lookup, fetcher, signal);
+        if (!chosen)
+          throw new SearchError(hits.length ? "choose_target" : "unknown_target", {
+            input: value,
+            candidates: hits
+          });
+        return {
+          id: chosen.name,
+          label: chosen.name,
+          ensemblId: chosen.id,
+          aliases: [value],
+          kind: "protein"
+        };
+      })
+    );
+    const targets2 = [...new Map(resolved.map((t) => [t.id, t])).values()];
+    const remote = [...targets2, ...discoveryTargets.filter((t) => !targets2.some(({ id }) => id === t.id))].filter((t) => t.ensemblId);
+    const fetchedAt = (/* @__PURE__ */ new Date()).toISOString();
+    const responses = await Promise.allSettled(
+      remote.map(async (t) => {
+        const data3 = await graphql(
+          `
+          query TargetDrugs($id: String!) {
+            target(ensemblId: $id) {
+              drugAndClinicalCandidates {
+                count
+                rows {
+                  drug {
+                    id
+                    name
+                    maximumClinicalStage
+                    drugType
+                    synonyms {
+                      label
+                    }
+                    tradeNames {
+                      label
+                    }
+                    mechanismsOfAction {
+                      rows {
+                        mechanismOfAction
+                        actionType
+                        targetName
+                        references {
+                          source
+                          ids
+                          urls
+                        }
+                        targets {
+                          id
+                          approvedSymbol
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        `,
+          { id: t.ensemblId },
+          fetcher,
+          signal
+        );
+        const candidates = data3.target?.drugAndClinicalCandidates;
+        if (candidates != null && (!Array.isArray(candidates.rows) || candidates.rows.some((row) => {
+          if (!row || typeof row !== "object") return true;
+          const drug = row.drug;
+          if (drug == null) return false;
+          const mechanisms = drug.mechanismsOfAction?.rows;
+          return typeof drug.id !== "string" || typeof drug.name !== "string" || [drug.synonyms, drug.tradeNames].some(
+            (labels) => labels != null && (!Array.isArray(labels) || labels.some((label) => !label || typeof label.label !== "string"))
+          ) || mechanisms != null && (!Array.isArray(mechanisms) || mechanisms.some(
+            (row2) => !row2 || row2.mechanismOfAction != null && typeof row2.mechanismOfAction !== "string" || row2.targets != null && !Array.isArray(row2.targets) || row2.targets?.some(
+              (target) => !target || typeof target.approvedSymbol !== "string"
+            )
+          ));
+        })))
+          throw new Error("unexpected_graphql_response");
+        const rows2 = candidates?.rows || [];
+        const drugsWithoutMechanisms = new Set(rows2.flatMap(
+          ({ drug }) => drug && !drug.mechanismsOfAction?.rows?.some(({ mechanismOfAction }) => mechanismOfAction) ? [drug.id] : []
+        )).size;
+        return { rows: rows2, count: candidates?.count ?? rows2.length, drugsWithoutMechanisms };
+      })
+    );
+    const byId = /* @__PURE__ */ new Map();
+    const hasCd20 = targets2.some((target) => target.id === "MS4A1");
+    const curatedCatalog = hasCd20 ? sampleCatalog : catalog;
+    const official = hasCd20 ? regulatoryCd3Cd20 : [];
+    const sources2 = [...curatedCatalog.sources, ...official.map(({ source }) => source)];
+    for (const [index, response] of responses.entries()) {
+      if (response.status !== "fulfilled") {
+        if (!resolvedTargets) throw response.reason;
+        continue;
+      }
+      for (const { drug } of response.value.rows) {
+        if (!drug) continue;
+        const stage = drug.maximumClinicalStage;
+        if (stage !== "APPROVAL" && !(input.includeClinical && (resolvedTargets || /^PHASE_[1234](?:_[234])?$/.test(stage))))
+          continue;
+        const mechanisms = (drug.mechanismsOfAction?.rows || []).filter(
+          (row) => row.mechanismOfAction
+        );
+        const targetIds = [
+          ...new Set(mechanisms.flatMap((m) => (m.targets || []).map((t) => t.approvedSymbol)))
+        ];
+        if (!targetIds.length && !resolvedTargets) continue;
+        const sourceId = `ot-${drug.id}`;
+        const previous = byId.get(drug.id);
+        byId.set(drug.id, {
+          id: drug.id,
+          name: drug.name,
+          brand: "",
+          aliases: [.../* @__PURE__ */ new Set([
+            ...previous?.aliases || [],
+            ...[...drug.synonyms || [], ...drug.tradeNames || []].map(({ label }) => label).filter(Boolean)
+          ])],
+          molecularFormat: drug.drugType,
+          targetIds: [.../* @__PURE__ */ new Set([...previous?.targetIds || [], ...targetIds])],
+          proposedTargetIds: [.../* @__PURE__ */ new Set([...previous?.proposedTargetIds || [], remote[index].discoveryFor || remote[index].id])],
+          sourceId,
+          clinicalStage: stage || "UNKNOWN",
+          approval: {
+            agency: "global",
+            status: stage === "APPROVAL" && !resolvedTargets ? "approved" : "unknown"
+          },
+          verification: "imported",
+          updatedAt: fetchedAt.slice(0, 10),
+          mechanisms: [.../* @__PURE__ */ new Set([...previous?.mechanisms || [], ...mechanisms.map((m) => m.mechanismOfAction)])],
+          targetEvidence: mergeEvidence(previous?.targetEvidence, mechanisms.map((row) => ({
+            sourceType: "open_targets",
+            sourceId,
+            text: row.mechanismOfAction,
+            targetName: row.targetName,
+            actionType: row.actionType,
+            rawTargets: (row.targets || []).map(({ id, approvedSymbol }) => ({
+              id: typeof id === "string" ? id : void 0,
+              approvedSymbol
+            })),
+            references: row.references,
+            allowBindingAssertion: Boolean(row.references?.some(({ urls, ids }) => urls?.length || ids?.length)),
+            role: openTargetsRole(row)
+          }))),
+          mechanismRecords: [...previous?.mechanismRecords || [], ...mechanisms.filter((m) => m.mechanismOfAction && m.targets?.length).map((m) => ({
+            text: m.mechanismOfAction,
+            actionType: m.actionType,
+            references: m.references,
+            targetIds: (m.targets || []).map((t) => t.approvedSymbol)
+          }))].filter((row, index2, rows2) => rows2.findIndex((other) => JSON.stringify(other) === JSON.stringify(row)) === index2),
+          targetSetComplete: Boolean(targetIds.length > 1 && mechanisms.some((row) => new Set((row.targets || []).map(({ approvedSymbol }) => approvedSymbol)).size === targetIds.length && row.references?.some(({ urls, ids }) => urls?.length || ids?.length))),
+          ...resolvedTargets ? {
+            reportedTargetSets: mechanisms.filter((row) => row.mechanismOfAction).map((row) => (row.targets || []).map((target) => target.approvedSymbol))
+          } : {}
+        });
+        if (!sources2.some((s) => s.id === sourceId))
+          sources2.push({
+            id: sourceId,
+            title: "Open Targets \xB7 " + drug.name,
+            url: `https://platform.opentargets.org/drug/${drug.id}`,
+            locator: `Target\u2013drug association \xB7 ${stage || "unknown stage"}`,
+            checkedAt: fetchedAt.slice(0, 10),
+            verification: "imported"
+          });
+      }
+    }
+    const importedCount = byId.size;
+    for (const drug of [...curatedCatalog.drugs, ...official.map(({ drug: drug2 }) => drug2)]) {
+      const gene = targets2.find((t) => t.id === "MS4A1");
+      const curated = {
+        ...drug,
+        targetIds: drug.targetIds.map((id) => id === "CD20" && gene ? "MS4A1" : id)
+      };
+      const duplicate = [...byId.values()].find(
+        (d) => d.name.toLowerCase() === drug.name.toLowerCase() || ingredientKey(d.name) === ingredientKey(drug.name) && !/ (sodium|potassium|hydrochloride)$/i.test(d.name)
+      );
+      if (duplicate) {
+        if (resolvedTargets) {
+          curated.targetEvidence = mergeEvidence(curatedTargetEvidence(curated), duplicate.targetEvidence);
+          curated.sourceIds = [duplicate.sourceId];
+        }
+        curated.proposedTargetIds = duplicate.proposedTargetIds;
+        curated.externalIds = { chembl: duplicate.id };
+        curated.aliases = [.../* @__PURE__ */ new Set([...curated.aliases || [], ...duplicate.aliases || []])];
+        const needsGeneRecord = targets2.some(
+          (t) => duplicate.targetIds.includes(t.id) && !curated.targetIds.includes(t.id)
+        );
+        if (needsGeneRecord && !resolvedTargets) continue;
+        byId.delete(duplicate.id);
+      }
+      byId.set(curated.id, curated);
+    }
+    const drugs2 = [...byId.values()];
+    const usedSources = new Set(drugs2.flatMap(({ sourceId, sourceIds }) => [sourceId, ...sourceIds || []]));
+    const data2 = { targets: targets2, sources: sources2.filter(({ id }) => usedSources.has(id)), drugs: drugs2 };
+    const result = searchDrugs({ ...input, targets: targets2.map((t) => t.id) }, data2);
+    return {
+      ...result,
+      catalog: data2,
+      fetchedAt,
+      mode: "online",
+      openTargetsChecks: responses.map((response, index) => ({
+        targetId: remote[index].id,
+        ...response.status === "rejected" ? providerIssue(response.reason) : {
+          drugsWithoutMechanisms: response.value.drugsWithoutMechanisms,
+          count: response.value.count,
+          returned: response.value.rows.length,
+          truncated: response.value.count > response.value.rows.length,
+          state: response.value.rows.some(({ drug }) => drug) ? "success_with_data" : "success_empty"
+        }
+      })),
+      openTargetsErrors: responses.flatMap((response, index) => {
+        if (response.status !== "rejected") return [];
+        const error = response.reason;
+        return [
+          {
+            targetId: remote[index].id,
+            code: error.details?.status ? `upstream_${error.details.status}` : error.name === "TimeoutError" ? "timeout" : "upstream_unavailable"
+          }
+        ];
       }),
+      openTargetsStatus: !remote.length ? "not_queried" : responses.every((item) => item.status === "rejected") ? "failed" : responses.some((item) => item.status === "rejected" || item.value.count > item.value.rows.length) ? "partial" : importedCount ? "ok" : "empty",
+      sourceStatus: { FDA: "documents_on_request", EMA: "official_search", NMPA: "manual_search" }
+    };
+  }
+
+  // src/direct.js
+  var enc = encodeURIComponent;
+  var doc = (url, type) => ({ url: url.replace(/^http:/, "https:"), type });
+  async function query(kind, q, signal) {
+    const direct = (url, opts = {}) => fetch(url, { ...opts, credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.any([signal, AbortSignal.timeout(3e4)]) });
+    async function json(url) {
+      const r = await direct(url, {
+        signal: AbortSignal.timeout(16e3),
+        redirect: "error"
+      });
+      if (!r.ok) throw Error(String(r.status));
+      return r.json();
+    }
+    const names = q.split("\xD7").map((x) => canonicalAlias(x).toUpperCase());
+    if (kind === "drugs") {
+      if (names.includes("CLDN18.2")) throw Error("isoform");
+      const answers = await Promise.allSettled(
+        names.map((targets2) => searchOnline({ targets: targets2, includeClinical: true }, { fetcher: direct, signal }))
+      );
+      const good = answers.filter((a) => a.status === "fulfilled").map((a) => a.value);
+      const ambiguous = answers.flatMap(
+        (a) => a.reason?.details?.candidates?.map((x) => ({
+          input: a.reason.details.input,
+          name: x.name,
+          id: x.id
+        })) || []
+      );
+      if (!good.length && !ambiguous.length) throw answers[0].reason;
+      const r = {
+        drugs: good.flatMap((v) => v.drugs),
+        sources: good.flatMap((v) => v.sources),
+        openTargetsChecks: good.flatMap((v) => v.openTargetsChecks),
+        openTargetsStatus: answers.length !== good.length || good.some((v) => ["partial", "failed"].includes(v.openTargetsStatus)) ? "partial" : good.some((v) => v.openTargetsStatus === "ok") ? "ok" : "not_queried"
+      };
+      return {
+        ambiguous,
+        drugs: r.drugs,
+        sources: r.sources,
+        status: r.openTargetsStatus,
+        checks: r.openTargetsChecks
+      };
+    }
+    if (kind === "bio")
+      return Promise.all(
+        names.map(async (n) => {
+          if (n === "CLDN18.2")
+            return { n, info: "\u7279\u5B9A\u5F02\u6784\u4F53\uFF0C\u4E0D\u80FD\u7528 CLDN18 \u57FA\u56E0\u7EA7\u8BB0\u5F55\u66FF\u4EE3\u3002" };
+          if (n === "CD3")
+            return {
+              n,
+              info: "CD3 \u4E3A\u590D\u5408\u7269\u3002\u8BF7\u5206\u522B\u67E5\u8BE2 CD3D\u3001CD3E\u3001CD3G \u6216 CD247 \u67E5\u770B\u4E9A\u57FA\u6CE8\u91CA\u3002"
+            };
+          const data3 = await json(
+            "https://rest.uniprot.org/uniprotkb/search?query=" + enc("gene_exact:" + n + " AND organism_id:9606 AND reviewed:true") + "&format=json&size=5"
+          );
+          const rows3 = data3.results.filter(
+            (x2) => x2.genes?.some((g) => g.geneName?.value.toUpperCase() === n)
+          );
+          if (rows3.length !== 1)
+            return { n, info: "\u672A\u552F\u4E00\u5339\u914D\u4EBA\u6E90\u4E3B\u57FA\u56E0\u540D\uFF0C\u8BF7\u6838\u67E5\u7B26\u53F7\u3002" };
+          const x = rows3[0];
+          return {
+            n,
+            id: x.primaryAccession,
+            info: x.proteinDescription.recommendedName?.fullName?.value,
+            notes: x.comments?.filter(
+              (c) => [
+                "FUNCTION",
+                "TISSUE SPECIFICITY",
+                "SUBCELLULAR LOCATION"
+              ].includes(c.commentType)
+            ).map((c) => [
+              c.commentType,
+              [
+                ...(c.texts || []).map((t) => t.value),
+                ...(c.subcellularLocations || []).map((t) => t.location.value)
+              ].join(" ")
+            ])
+          };
+        })
+      );
+    if (kind === "papers")
+      return (await json(
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=15&query=" + enc(
+          names.map(
+            (n, i) => '(TITLE_ABS:"' + n + '" OR TITLE_ABS:"' + (targetSearchAliases(n).find((x) => x !== n.toLowerCase()) || n) + '")'
+          ).join(" AND ")
+        )
+      )).resultList.result;
+    let [name, id, page2] = q.split("~"), skip = Number(page2) * 20;
+    let data2;
+    try {
+      data2 = await json(
+        "https://api.fda.gov/drug/drugsfda.json?search=" + encodeURIComponent(
+          'products.active_ingredients.name:"' + name + '"' + (id ? " OR application_number:BLA" + id : "")
+        ) + "&limit=20&skip=" + skip
+      );
+    } catch (e) {
+      if (e.message === "404") return { rows: [], total: 0 };
+      throw e;
+    }
+    const rows2 = data2.results.map((x) => ({
+      id: x.application_number,
+      name: [...new Set(x.products.map((y) => y.brand_name))].join(", "),
+      sub: x.submissions.map((s) => ({
+        label: [
+          s.submission_type,
+          s.submission_number,
+          s.submission_status,
+          s.submission_status_date
+        ].join(" \xB7 "),
+        docs: (s.application_docs || []).filter((d) => d.url).map((d) => doc(d.url, d.type))
+      })).sort((a, b) => a.label.localeCompare(b.label))
+    }));
+    return { rows: rows2, total: data2.meta.results.total };
+  }
+
+  // src/evidence.js
+  var core = (x) => x.toLowerCase().replace(/mab-[a-z]{4}$/, "mab");
+  function collect(term2, remote = {}) {
+    const wanted = term2.split("\xD7").map(canonicalTargetKey);
+    const extra = ["tecvayli", "elrexfio"].map((slug, i) => ({
+      drug: {
+        name: ["teclistamab", "elranatamab"][i],
+        brand: slug,
+        targetIds: ["BCMA", "CD3"],
+        sourceId: slug,
+        mechanisms: ["BCMA \xD7 CD3 \xB7 T-cell engagement"],
+        approval: { agency: "EMA", status: "approved" }
+      },
+      source: {
+        id: slug,
+        title: "EMA \xB7 SmPC \xA75.1",
+        url: "https://www.ema.europa.eu/en/documents/product-information/" + slug + "-epar-product-information_en.pdf"
+      }
+    }));
+    const pairs = [...regulatoryCd3Cd20, ...extra];
+    const sources2 = [
+      ...sampleCatalog.sources,
+      ...pairs.map((x) => x.source),
+      ...remote.sources || []
+    ];
+    const rows2 = /* @__PURE__ */ new Map();
+    for (const d of [
+      ...sampleCatalog.drugs,
+      ...pairs.map((x) => x.drug),
+      ...remote.drugs || []
+    ]) {
+      const ids = d.targetIds.map(canonicalTargetKey), count = wanted.filter((x) => ids.includes(x)).length;
+      if (!count) continue;
+      const key = core(d.name), s = sources2.find((x) => x.id === d.sourceId);
+      const trusted = !!s && !d.sourceId.startsWith("ot-") && s.verification !== "imported";
+      if (rows2.has(key) && trusted) continue;
+      if (rows2.has(key) && !trusted && rows2.get(key).trusted) {
+        rows2.get(key).additional = s;
+        continue;
+      }
+      const tags = trusted ? ids.includes("cd3") ? ["BsAb", "TCE"] : ["mAb"] : [d.molecularFormat || "\u5F85\u6838\u5B9E"];
+      if (!trusted && /\bantibody.drug conjugate\b/i.test(d.mechanisms.join(" ")))
+        tags.push("ADC");
+      const match = count < wanted.length ? "\u90E8\u5206\u5339\u914D" : !trusted ? "\u5F85\u6838\u5B9E" : ids.length === wanted.length ? "\u5B8C\u5168\u5339\u914D" : "\u5305\u542B\u5168\u90E8";
+      rows2.set(trusted ? key : d.id || d.sourceId, {
+        ...d,
+        key,
+        s,
+        trusted,
+        tags,
+        match,
+        agency: trusted ? d.approval.agency : "\u5F85\u6838\u5B9E"
+      });
+    }
+    const order = ["\u5B8C\u5168\u5339\u914D", "\u5305\u542B\u5168\u90E8", "\u5F85\u6838\u5B9E", "\u90E8\u5206\u5339\u914D"];
+    return [...rows2.values()].sort(
+      (a, b) => order.indexOf(a.match) - order.indexOf(b.match) || a.name.localeCompare(b.name)
+    );
+  }
+
+  // src/view.js
+  var $ = (s) => document.querySelector(s);
+  var out = $("#result");
+  var esc = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  var enc2 = encodeURIComponent;
+  var link = (u, t) => /^https:\/\/(www\.accessdata\.fda\.gov|www\.ema\.europa\.eu|platform\.opentargets\.org|europepmc\.org|www\.uniprot\.org|clinicaltrials\.gov|www\.ebi\.ac\.uk|www\.genenames\.org)\//.test(
+    u
+  ) ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(u) + '">' + esc(t) + " \u2197</a>" : "";
+  var keys = ["drugs", "bio", "papers", "drugs"];
+  var term = "CD20\xD7CD3";
+  var data = {};
+  var tab = 0;
+  var rows = [];
+  var selected;
+  var controller;
+  var stamp = "\u5185\u7F6E\u53C2\u8003\u8BB0\u5F55 \xB7 \u70B9\u51FB\u68C0\u7D22\u66F4\u65B0";
+  var filters = {};
+  var cache = /* @__PURE__ */ new Map();
+  var scrolls = {};
+  var page = (k, q) => {
+    const path = k + ":" + q;
+    if (!cache.has(path)) cache.set(path, query(k, q, controller?.signal || new AbortController().signal));
+    return cache.get(path);
+  };
+  var overview = (id) => link(
+    "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" + id.replace(/\D/g, ""),
+    "Application Overview"
   );
-}
-async function regulator(d, k, box, n = 0) {
-  const slug = (
-    {
+  var clean = (x) => x.normalize("NFKC").trim().replace(/[‐‑–—]/g, "-").replace(/\s*[+,，×]\s*/g, "\xD7");
+  function updateSources() {
+    $("#sources").innerHTML = Object.entries({ drugs: "Open Targets", bio: "UniProt", papers: "Europe PMC" }).map(([k, name]) => {
+      const v = data[k];
+      const status = !v ? "\u67E5\u8BE2\u4E2D" : v.error ? "\u672A\u53D6\u5F97\u6570\u636E" : k === "drugs" ? { ok: "\u5DF2\u8FDE\u63A5", partial: "\u90E8\u5206\u8FD4\u56DE", not_queried: "\u65E0\u5B9E\u65F6\u8BB0\u5F55" }[v.status] || "\u5F85\u6838\u5BF9" : k === "bio" ? v.filter((x) => x.id).length + " \u4E2A\u86CB\u767D" : v.length + " \u7BC7";
+      return "<span>" + name + " \xB7 " + esc(status) + "</span>";
+    }).join("");
+  }
+  $("#hint").textContent = "\u4EC5\u8F93\u5165\u516C\u5F00\u9776\u70B9\uFF0C\u6700\u591A 3 \u4E2A\u3002\u70B9\u51FB\u68C0\u7D22\u540E\u76F4\u63A5\u67E5\u8BE2\u5916\u90E8\u6570\u636E\u5E93\u3002";
+  $("#q").oninput = () => $("#q").setCustomValidity("");
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    const parts = clean($("#q").value).split("\xD7").map((x) => canonicalAlias(x.trim()).toUpperCase());
+    if (parts.length > 3 || parts.some(
+      (x) => !(/^[A-Z0-9][A-Z0-9-]{0,19}$/.test(x) || x === "CLDN18.2")
+    )) {
+      $("#q").setCustomValidity("\u8BF7\u8F93\u5165\u57FA\u56E0\u7B26\u53F7\u6216\u5DF2\u652F\u6301\u7684\u522B\u540D");
+      $("#q").reportValidity();
+      return;
+    }
+    term = [...new Set(parts)].join("\xD7");
+    controller?.abort();
+    controller = new AbortController();
+    const c = controller;
+    filters = {};
+    cache = /* @__PURE__ */ new Map();
+    scrolls = {};
+    selected = null;
+    tab = 0;
+    stamp = (/* @__PURE__ */ new Date()).toLocaleString();
+    data = {};
+    updateSources();
+    render();
+    for (const k of ["drugs", "bio", "papers"])
+      page(k, term).catch((e2) => ({ error: e2.message })).then((v) => {
+        if (c === controller) {
+          data[k] = v;
+          updateSources();
+          if (keys[tab] === k) render();
+        }
+      });
+  };
+  function documentList(docs) {
+    return docs.map(
+      (d) => '<div class="doc">' + link(d.url, d.type) + (d.children?.length ? documentList(d.children) : /TOC\.html/i.test(d.url) ? "<small>\u8BF7\u6253\u5F00\u539F\u76EE\u5F55\u6838\u5BF9\u6587\u4EF6</small>" : "") + "</div>"
+    ).join("");
+  }
+  async function regulator(d, k, box, n = 0) {
+    const slug = ({
       rituximab: "mabthera",
       obinutuzumab: "gazyvaro",
       ofatumumab: "kesimpta",
-      epcoritamab: "tepkinly",
-    }[d.key] ||
-    d.brand?.split(" ")[0] ||
-    ""
-  ).toLowerCase();
-  if (k === "ema" && (!slug || !d.trusted)) {
-    box.textContent = "未核定 EPAR 产品名，请使用官方检索。";
-    return;
-  }
-  try {
-    const v = await page(
-      k,
-      k === "ema"
-        ? slug
-        : d.key +
-            "~" +
-            (d.approval.identifier?.match(/BLA (\d+)/)?.[1] || "") +
-            "~" +
-            n,
-    );
-    if (k === "ema")
-      box.innerHTML =
-        link(v.url, "EPAR · " + slug) +
-        (documentList(v.docs) || " 未提取到英文文件");
-    else {
-      box.innerHTML =
-        "<small>申请检索结果 " +
-        v.total +
-        " 条 · 请核对成分及产品</small>" +
-        v.rows
-          .map(
-            (x) =>
-              "<details open><summary>" +
-              esc(x.id + " · " + x.name) +
-              "</summary>" +
-              overview(x.id) +
-              x.sub
-                .map(
-                  (s) =>
-                    "<details " +
-                    (s.label.startsWith("ORIG") ? "open" : "") +
-                    "><summary>" +
-                    esc(s.label) +
-                    " (" +
-                    s.docs.length +
-                    ")</summary>" +
-                    (documentList(s.docs) || "未列出公开文件") +
-                    "</details>",
-                )
-                .join("") +
-              "</details>",
-          )
-          .join("");
-      if (v.total > (n + 1) * 20) {
-        const more = document.createElement("button");
-        more.textContent = "更多申请";
-        box.append(more);
-        more.onclick = () => {
-          const next = document.createElement("div");
-          more.replaceWith(next);
-          regulator(d, k, next, n + 1);
-        };
-      }
-    }
-    locate(box);
-  } catch {
-    box.textContent = "未取得资料，请查官方入口。";
-  }
-}
-function detail(d) {
-  const box = $("aside");
-  if (!box) return;
-  if (!d) {
-    box.textContent = "没有符合筛选条件的记录";
-    return;
-  }
-  selected = d.sourceId;
-  box.innerHTML =
-    "<small>" +
-    esc(d.match) +
-    " · " +
-    esc(d.trusted ? "整理记录" : "数据库候选") +
-    '</small><div class="line"><h2>' +
-    esc(d.name) +
-    '</h2><button id="copy">复制名称</button></div><small>' +
-    esc(d.brand) +
-    " · " +
-    esc(d.tags.join(" / ")) +
-    "</small><p>" +
-    esc(d.mechanisms.join(" · ")) +
-    "</p>" +
-    link(d.s?.url, d.s?.title) +
-    " " +
-    (d.additional ? link(d.additional.url, "数据库记录") : "") +
-    "<p>" +
-    esc(d.approval.identifier) +
-    " " +
-    esc(d.approval.initialYear) +
-    " · " +
-    esc(d.s?.locator) +
-    " " +
-    esc(d.s?.checkedAt) +
-    "</p><details><summary>关联实体与研究阶段</summary>" +
-    esc(d.targetIds.join(" · ")) +
-    "<p>数据库最高阶段 " +
-    esc(d.clinicalStage || "未列出") +
-    "，不代表当前上市状态。</p>" +
-    link("https://clinicaltrials.gov/search?term=" + enc(d.key), "临床试验") +
-    "</details><h3>监管资料</h3>" +
-    (d.approval.identifier?.startsWith("BLA")
-      ? overview(d.approval.identifier) + " · "
-      : "") +
-    link(
-      "https://www.ema.europa.eu/en/search?search_api_fulltext=" + enc(d.key),
-      "EMA 检索",
-    ) +
-    '<div class="actions"><button id="reg">查看 FDA 与 EMA 文件</button></div><div id="regbody"></div>';
-  $("#copy").onclick = async (e) => {
-    try {
-      await navigator.clipboard.writeText(d.name);
-      e.target.textContent = "已复制";
-    } catch {
-      e.target.textContent = "请选中名称复制";
-    }
-  };
-  $("#reg").onclick = () => {
-    const target = $("#regbody");
-    if (file || !controller) {
-      target.innerHTML =
-        file && d.key === "rituximab"
-          ? example.fda
-              .map((x) => overview(x.id) + documentList(x.docs))
-              .join("")
-          : "请在联网版提交检索后加载。";
+      epcoritamab: "tepkinly"
+    }[d.key] || d.brand?.split(" ")[0] || "").toLowerCase();
+    if (k === "ema") {
+      box.innerHTML = slug && d.trusted ? link("https://www.ema.europa.eu/en/medicines/human/EPAR/" + enc2(slug), "EPAR \xB7 " + slug) : "\u8BF7\u901A\u8FC7\u4E0A\u65B9 EMA \u68C0\u7D22\u6838\u5B9E\u4EA7\u54C1\u3002";
+      if (d.key === "mosunetuzumab") box.innerHTML += "<br>" + link("https://www.ema.europa.eu/en/documents/assessment-report/lunsumio-epar-public-assessment-report_en.pdf#page=14", "Assessment Report \xB7 Quality \xA72.4");
       return;
     }
-    target.innerHTML =
-      '<h3>FDA</h3><div class="us">查询中…</div><h3>EMA</h3><div class="eu">查询中…</div>';
-    regulator(d, "fda", target.querySelector(".us"));
-    regulator(d, "ema", target.querySelector(".eu"));
-  };
-  if (tab === 3) $("#reg").click();
-  if (d.id?.startsWith("CHEMBL"))
-    box.insertAdjacentHTML(
-      "beforeend",
-      link(
-        "https://www.ebi.ac.uk/chembl/explore/compound/" + enc(d.id),
-        "ChEMBL · " + d.id,
-      ),
-    );
-  box.scrollTop = 0;
-}
-function table() {
-  const list = rows.filter(
-    (d) =>
-      (!filters.text ||
-        (d.name + " " + d.brand)
-          .toLowerCase()
-          .includes(filters.text.toLowerCase())) &&
-      ["match", "tags", "agency"].every(
-        (k) => !filters[k] || [d[k]].flat().includes(filters[k]),
-      ),
-  );
-  const main = list.filter((x) => ["完全匹配", "包含全部"].includes(x.match));
-  const buttons = (arr) =>
-    arr
-      .map(
-        (d) =>
-          '<button class="drug" data-row="' +
-          rows.indexOf(d) +
-          '"><span><b>' +
-          esc(d.name) +
-          "</b><small>" +
-          esc(d.brand || d.clinicalStage) +
-          "</small></span><span>" +
-          esc(d.tags.join(" / ")) +
-          "</span><span>" +
-          esc(d.match) +
-          "</span><span>" +
-          esc(d.agency) +
-          "</span></button>",
+    try {
+      const v = await page(
+        k,
+        d.key + "~" + (d.approval.identifier?.match(/BLA (\d+)/)?.[1] || "") + "~" + n
+      );
+      {
+        box.innerHTML = "<small>\u7533\u8BF7\u68C0\u7D22\u7ED3\u679C " + v.total + " \u6761 \xB7 \u8BF7\u6838\u5BF9\u6210\u5206\u53CA\u4EA7\u54C1</small>" + v.rows.map(
+          (x) => "<details open><summary>" + esc(x.id + " \xB7 " + x.name) + "</summary>" + overview(x.id) + x.sub.map(
+            (s) => "<details " + (s.label.startsWith("ORIG") ? "open" : "") + "><summary>" + esc(s.label) + " (" + s.docs.length + ")</summary>" + (documentList(s.docs) || "\u672A\u5217\u51FA\u516C\u5F00\u6587\u4EF6") + "</details>"
+          ).join("") + "</details>"
+        ).join("");
+        if (v.total > (n + 1) * 20) {
+          const more = document.createElement("button");
+          more.textContent = "\u66F4\u591A\u7533\u8BF7";
+          box.append(more);
+          more.onclick = () => {
+            const next = document.createElement("div");
+            more.replaceWith(next);
+            regulator(d, k, next, n + 1);
+          };
+        }
+      }
+    } catch {
+      box.textContent = "openFDA \u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u68C0\u7D22\u6216\u6253\u5F00\u5B98\u65B9\u5165\u53E3\u3002";
+    }
+  }
+  function detail(d) {
+    const box = $("aside");
+    if (!box) return;
+    if (!d) {
+      box.textContent = "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u6761\u4EF6\u7684\u8BB0\u5F55";
+      return;
+    }
+    selected = d.sourceId;
+    box.innerHTML = "<small>" + esc(d.match) + " \xB7 " + esc(d.trusted ? "\u6574\u7406\u8BB0\u5F55" : "\u6570\u636E\u5E93\u5019\u9009") + '</small><div class="line"><h2>' + esc(d.name) + '</h2><button id="copy">\u590D\u5236\u540D\u79F0</button></div><small>' + esc(d.brand) + " \xB7 " + esc(d.tags.join(" / ")) + "</small><p>" + esc(d.mechanisms.join(" \xB7 ")) + "</p>" + link(d.s?.url, d.s?.title) + " " + (d.additional ? link(d.additional.url, "\u6570\u636E\u5E93\u8BB0\u5F55") : "") + "<p>" + esc(d.approval.identifier) + " " + esc(d.approval.initialYear) + " \xB7 " + esc(d.s?.locator) + " " + esc(d.s?.checkedAt) + "</p><details><summary>\u5173\u8054\u5B9E\u4F53\u4E0E\u7814\u7A76\u9636\u6BB5</summary>" + esc(d.targetIds.join(" \xB7 ")) + "<p>\u6570\u636E\u5E93\u6700\u9AD8\u9636\u6BB5 " + esc(d.clinicalStage || "\u672A\u5217\u51FA") + "\uFF0C\u4E0D\u4EE3\u8868\u5F53\u524D\u4E0A\u5E02\u72B6\u6001\u3002</p>" + link("https://clinicaltrials.gov/search?term=" + enc2(d.key), "\u4E34\u5E8A\u8BD5\u9A8C") + "</details><h3>\u76D1\u7BA1\u8D44\u6599</h3>" + (d.approval.identifier?.startsWith("BLA") ? overview(d.approval.identifier) + " \xB7 " : "") + link(
+      "https://www.ema.europa.eu/en/search?search_api_fulltext=" + enc2(d.key),
+      "EMA \u68C0\u7D22"
+    ) + '<div class="actions"><button id="reg">\u67E5\u770B FDA \u4E0E EMA \u6587\u4EF6</button></div><div id="regbody"></div>';
+    $("#copy").onclick = async (e) => {
+      try {
+        await navigator.clipboard.writeText(d.name);
+        e.target.textContent = "\u5DF2\u590D\u5236";
+      } catch {
+        e.target.textContent = "\u8BF7\u9009\u4E2D\u540D\u79F0\u590D\u5236";
+      }
+    };
+    $("#reg").onclick = () => {
+      const target = $("#regbody");
+      target.innerHTML = '<small>openFDA \u8FD4\u56DE\u7533\u8BF7\u8BB0\u5F55\u3002\u5BA1\u8BC4\u76EE\u5F55\u53CA PDF \u8BF7\u5728\u5B98\u65B9\u9875\u9762\u6253\u5F00\u3002</small><h3>FDA</h3><div class="us">\u67E5\u8BE2\u4E2D\u2026</div><h3>EMA</h3><div class="eu">\u67E5\u8BE2\u4E2D\u2026</div>';
+      if (d.key === "mosunetuzumab") target.insertAdjacentHTML("beforeend", "<h3>\u5DF2\u6838\u5BF9\u7684\u539F\u6587</h3>" + link("https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761263Orig1s000ChemR.pdf#page=32", "FDA \xB7 Product Quality Review \u7B2C 32 \u9875") + "<p>\u672C\u9875\u51FA\u73B0\u4E0E\u9776\u70B9\u4E0D\u4E00\u81F4\u7684 VEGF \u6587\u5B57\uFF0C\u9700\u6838\u5BF9\u4E0A\u4E0B\u6587\u3002</p>");
+      regulator(d, "fda", target.querySelector(".us"));
+      regulator(d, "ema", target.querySelector(".eu"));
+    };
+    if (tab === 3) $("#reg").click();
+    if (d.id?.startsWith("CHEMBL"))
+      box.insertAdjacentHTML(
+        "beforeend",
+        link(
+          "https://www.ebi.ac.uk/chembl/explore/compound/" + enc2(d.id),
+          "ChEMBL \xB7 " + d.id
+        )
+      );
+    box.scrollTop = 0;
+  }
+  function table() {
+    const list = rows.filter(
+      (d) => (!filters.text || (d.name + " " + d.brand).toLowerCase().includes(filters.text.toLowerCase())) && ["match", "tags", "agency"].every(
+        (k) => !filters[k] || [d[k]].flat().includes(filters[k])
       )
-      .join("");
-  out.innerHTML =
-    '<div class="split"><div class="panel"><div class="drug labels"><span>药物 / 商品名</span><span>分子形式</span><span>靶点关系</span><span>批准证据</span></div>' +
-    (buttons(main) || "<p>无已确认匹配，请核查候选及来源状态。</p>") +
-    ["待核实", "部分匹配"]
-      .map((m) => {
-        const a = list.filter((d) => d.match === m);
-        return a.length
-          ? "<details " +
-              (filters.match === m || (!main.length && m === "待核实")
-                ? "open"
-                : "") +
-              "><summary>" +
-              m +
-              " · " +
-              a.length +
-              "</summary>" +
-              buttons(a) +
-              "</details>"
-          : "";
-      })
-      .join("") +
-    "</div><aside></aside></div>";
-  const choose = (d) => {
-    detail(d);
-    out.querySelectorAll("[data-row]").forEach((b) => {
-      const on = rows[b.dataset.row] === d;
-      b.setAttribute("aria-pressed", on);
-      if (on && b.closest("details")) b.closest("details").open = true;
-    });
-  };
-  out.querySelectorAll("[data-row]").forEach(
-    (b) =>
-      (b.onclick = () => {
+    );
+    const main = list.filter((x) => ["\u5B8C\u5168\u5339\u914D", "\u5305\u542B\u5168\u90E8"].includes(x.match));
+    const buttons = (arr) => arr.map(
+      (d) => '<button class="drug" data-row="' + rows.indexOf(d) + '"><span><b>' + esc(d.name) + "</b><small>" + esc(d.brand || d.clinicalStage) + "</small></span><span>" + esc(d.tags.join(" / ")) + "</span><span>" + esc(d.match) + "</span><span>" + esc(d.agency) + "</span></button>"
+    ).join("");
+    out.innerHTML = '<div class="split"><div class="panel"><div class="drug labels"><span>\u836F\u7269 / \u5546\u54C1\u540D</span><span>\u5206\u5B50\u5F62\u5F0F</span><span>\u9776\u70B9\u5173\u7CFB</span><span>\u6279\u51C6\u8BC1\u636E</span></div>' + (buttons(main) || "<p>\u65E0\u5DF2\u786E\u8BA4\u5339\u914D\uFF0C\u8BF7\u6838\u67E5\u5019\u9009\u53CA\u6765\u6E90\u72B6\u6001\u3002</p>") + ["\u5F85\u6838\u5B9E", "\u90E8\u5206\u5339\u914D"].map((m) => {
+      const a = list.filter((d) => d.match === m);
+      return a.length ? "<details " + (filters.match === m || m === "\u5F85\u6838\u5B9E" ? "open" : "") + "><summary>" + m + " \xB7 " + a.length + "</summary>" + buttons(a) + "</details>" : "";
+    }).join("") + "</div><aside></aside></div>";
+    const choose = (d) => {
+      detail(d);
+      out.querySelectorAll("[data-row]").forEach((b) => {
+        const on = rows[b.dataset.row] === d;
+        b.setAttribute("aria-pressed", on);
+        if (on && b.closest("details")) b.closest("details").open = true;
+      });
+    };
+    out.querySelectorAll("[data-row]").forEach(
+      (b) => b.onclick = () => {
         choose(rows[b.dataset.row]);
         if (innerWidth < 850) $("aside").scrollIntoView();
-      }),
-  );
-  choose(
-    list.find((d) => d.sourceId === selected) ||
-      main[0] ||
-      list.find((d) => d.match === "待核实") ||
-      (filters.match ? list[0] : null),
-  );
-}
-function render() {
-  $("nav").innerHTML = ["药物与机制", "靶点概览", "研究文献", "审评资料"]
-    .map(
-      (x, i) => '<button aria-pressed="' + (tab === i) + '">' + x + "</button>",
-    )
-    .join("");
-  document.querySelectorAll("nav button").forEach(
-    (b, i) =>
-      (b.onclick = () => {
+      }
+    );
+    choose(
+      list.find((d) => d.sourceId === selected) || main[0] || list.find((d) => d.match === "\u5F85\u6838\u5B9E") || (filters.match ? list[0] : null)
+    );
+  }
+  function render() {
+    $("nav").innerHTML = ["\u836F\u7269\u4E0E\u673A\u5236", "\u9776\u70B9\u6982\u89C8", "\u7814\u7A76\u6587\u732E", "\u5BA1\u8BC4\u8D44\u6599"].map(
+      (x, i) => '<button aria-pressed="' + (tab === i) + '">' + x + "</button>"
+    ).join("");
+    document.querySelectorAll("nav button").forEach(
+      (b, i) => b.onclick = () => {
         scrolls[tab] = scrollY;
         tab = i;
         render();
         scrollTo(0, scrolls[i] || 0);
-      }),
-  );
-  const r = data[keys[tab]];
-  $("#summary").innerHTML =
-    '<div class="line"><h1>' +
-    esc(term.replaceAll("×", " × ")) +
-    "</h1><small>" +
-    esc(stamp) +
-    "</small></div>";
-  $("#filters").innerHTML = "";
-  if (tab === 1 || tab === 2) {
-    if (!r || r.error) {
-      out.textContent = r?.error
-        ? "查询未完成"
-        : file || !controller
-          ? "请在联网版检索，或离线查询 CD20 示例。"
-          : "查询中…";
+      }
+    );
+    const r = data[keys[tab]];
+    $("#summary").innerHTML = '<div class="line"><h1>' + esc(term.replaceAll("\xD7", " \xD7 ")) + "</h1><small>" + esc(stamp) + "</small></div>";
+    $("#filters").innerHTML = "";
+    if (tab === 1 || tab === 2) {
+      if (!r || r.error) {
+        out.textContent = r?.error ? "\u67E5\u8BE2\u672A\u5B8C\u6210" : !controller ? "\u70B9\u51FB\u9876\u90E8\u68C0\u7D22\u83B7\u53D6\u5B9E\u65F6\u6570\u636E\u3002" : "\u67E5\u8BE2\u4E2D\u2026";
+        return;
+      }
+      out.innerHTML = tab === 1 ? r.map(
+        (x) => '<div class="sheet"><h2>' + esc(x.n) + " " + link(
+          "https://www.genenames.org/tools/search/#!/?query=" + enc2(x.n),
+          "HGNC"
+        ) + " " + (x.id ? link("https://www.uniprot.org/uniprotkb/" + x.id, x.id) : "") + "</h2><p>" + esc(x.info) + "</p>" + (x.notes || []).map(([k, v]) => "<b>" + esc(k) + "</b><p>" + esc(v) + "</p>").join("") + "</div>"
+      ).join("") : "\u6807\u9898\u4E0E\u6458\u8981\u68C0\u7D22 \xB7 \u6700\u591A 15 \u6761\uFF0C\u5B9E\u9645\u8FD4\u56DE " + r.length + r.map(
+        (x) => '<div class="sheet">' + link(
+          "https://europepmc.org/article/" + enc2(x.source) + "/" + enc2(x.id),
+          x.title
+        ) + "<br>" + esc(x.journalTitle) + " \xB7 " + esc(x.pubYear) + "</div>"
+      ).join("");
       return;
     }
-    out.innerHTML =
-      tab === 1
-        ? r
-            .map(
-              (x) =>
-                '<div class="sheet"><h2>' +
-                esc(x.n) +
-                " " +
-                link(
-                  "https://www.genenames.org/tools/search/#!/?query=" +
-                    enc(x.n),
-                  "HGNC",
-                ) +
-                " " +
-                (x.id
-                  ? link("https://www.uniprot.org/uniprotkb/" + x.id, x.id)
-                  : "") +
-                "</h2><p>" +
-                esc(x.info) +
-                "</p>" +
-                (x.notes || [])
-                  .map(([k, v]) => "<b>" + esc(k) + "</b><p>" + esc(v) + "</p>")
-                  .join("") +
-                "</div>",
-            )
-            .join("")
-        : "标题与摘要检索 · 最多 15 条，实际返回 " +
-          r.length +
-          r
-            .map(
-              (x) =>
-                '<div class="sheet">' +
-                link(
-                  "https://europepmc.org/article/" +
-                    enc(x.source) +
-                    "/" +
-                    enc(x.id),
-                  x.title,
-                ) +
-                "<br>" +
-                esc(x.journalTitle) +
-                " · " +
-                esc(x.pubYear) +
-                "</div>",
-            )
-            .join("");
-    return;
-  }
-  rows = collect(term, r);
-  const state = term.includes("CLDN18.2")
-    ? "异构体未获得特异证据，不合并 CLDN18"
-    : r?.error
-      ? "远程查询未完成 · 仅本地资料"
-      : !r
-        ? controller
-          ? "实时查询中…"
-          : "本地资料"
-        : r.status === "ok"
-          ? "已合并数据库候选"
-          : "来源有限 · " + r.status;
-  $("#filters").innerHTML =
-    '<div class="line"><input id="find" placeholder="筛选药物或商品名" value="' +
-    esc(filters.text) +
-    '">' +
-    ["match", "tags", "agency"]
-      .map(
-        (k, i) =>
-          '<select aria-label="' +
-          k +
-          '"><option value="">' +
-          ["全部关系", "分子形式", "批准证据"][i] +
-          "</option>" +
-          [...new Set(rows.flatMap((d) => d[k]))]
-            .map(
-              (v) =>
-                "<option " +
-                (filters[k] === v ? "selected" : "") +
-                ">" +
-                esc(v) +
-                "</option>",
-            )
-            .join("") +
-          "</select>",
-      )
-      .join("") +
-    "</div><p>" +
-    esc(state) +
-    " · 关联记录需核实直接结合，批准证据仅列已整理来源。</p>";
-  for (const item of r?.ambiguous || []) {
-    const b = document.createElement("button");
-    b.textContent = item.input + " → " + item.name + " · " + item.id;
-    b.onclick = () => {
-      $("#q").value = term
-        .split("×")
-        .map((x) => (x === item.input ? item.name : x))
-        .join("×");
-      $("form").requestSubmit();
+    rows = collect(term, r);
+    const state = term.includes("CLDN18.2") ? "\u5F02\u6784\u4F53\u672A\u83B7\u5F97\u7279\u5F02\u8BC1\u636E\uFF0C\u4E0D\u5408\u5E76 CLDN18" : r?.error ? "\u8FDC\u7A0B\u67E5\u8BE2\u672A\u5B8C\u6210 \xB7 \u4EC5\u672C\u5730\u8D44\u6599" : !r ? controller ? "\u5B9E\u65F6\u67E5\u8BE2\u4E2D\u2026" : "\u672C\u5730\u8D44\u6599" : r.status === "ok" ? "\u5DF2\u5408\u5E76\u6570\u636E\u5E93\u5019\u9009 \xB7 \u5C55\u5F00\u5F85\u6838\u5B9E\u67E5\u770B" : "\u6765\u6E90\u6709\u9650 \xB7 " + r.status;
+    $("#filters").innerHTML = '<div class="line"><input id="find" placeholder="\u7B5B\u9009\u836F\u7269\u6216\u5546\u54C1\u540D" value="' + esc(filters.text) + '">' + ["match", "tags", "agency"].map(
+      (k, i) => '<select aria-label="' + k + '"><option value="">' + ["\u5168\u90E8\u5173\u7CFB", "\u5206\u5B50\u5F62\u5F0F", "\u6279\u51C6\u8BC1\u636E"][i] + "</option>" + [...new Set(rows.flatMap((d) => d[k]))].map(
+        (v) => "<option " + (filters[k] === v ? "selected" : "") + ">" + esc(v) + "</option>"
+      ).join("") + "</select>"
+    ).join("") + "</div><p>" + esc(state) + " \xB7 \u5173\u8054\u8BB0\u5F55\u9700\u6838\u5B9E\u76F4\u63A5\u7ED3\u5408\uFF0C\u6279\u51C6\u8BC1\u636E\u4EC5\u5217\u5DF2\u6574\u7406\u6765\u6E90\u3002</p>";
+    for (const item of r?.ambiguous || []) {
+      const b = document.createElement("button");
+      b.textContent = item.input + " \u2192 " + item.name + " \xB7 " + item.id;
+      b.onclick = () => {
+        $("#q").value = term.split("\xD7").map((x) => x === item.input ? item.name : x).join("\xD7");
+        $("form").requestSubmit();
+      };
+      $("#filters").append(b);
+    }
+    $("#find").oninput = (e) => {
+      filters.text = e.target.value;
+      table();
     };
-    $("#filters").append(b);
-  }
-  $("#find").oninput = (e) => {
-    filters.text = e.target.value;
-    table();
-  };
-  document.querySelectorAll("select").forEach(
-    (b) =>
-      (b.onchange = () => {
+    document.querySelectorAll("select").forEach(
+      (b) => b.onchange = () => {
         filters[b.getAttribute("aria-label")] = b.value;
         table();
-      }),
-  );
-  table();
-}
-render();
+      }
+    );
+    table();
+  }
+  render();
+})();

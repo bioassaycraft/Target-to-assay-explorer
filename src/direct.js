@@ -1,30 +1,23 @@
-import { regulatory } from "./reg.js";
-import http from "node:http";
-import { readFileSync } from "node:fs";
-import { searchOnline } from "./src/online.js";
-import { canonicalAlias } from "./src/target-aliases.js";
-const assets = new Map(
-  ["index.html", "app.js", "style.css"].map((f) => [
-    "/" + f,
-    readFileSync("dist/" + f),
-  ]),
-);
-const enc = encodeURIComponent;
-let active = 0;
+import {searchOnline} from './online.js'
+import {canonicalAlias,targetSearchAliases} from './target-aliases.js'
+const enc=encodeURIComponent
+const doc=(url,type)=>({url:url.replace(/^http:/,'https:'),type})
+export async function query(kind,q,signal){
+ const direct=(url,opts={})=>fetch(url,{...opts,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])})
 async function json(url) {
-  const r = await fetch(url, {
+  const r = await direct(url, {
     signal: AbortSignal.timeout(16000),
     redirect: "error",
   });
   if (!r.ok) throw Error(String(r.status));
   return r.json();
 }
-async function query(kind, q) {
+
   const names = q.split("×").map((x) => canonicalAlias(x).toUpperCase());
   if (kind === "drugs") {
     if (names.includes("CLDN18.2")) throw Error("isoform");
     const answers = await Promise.allSettled(
-      names.map((targets) => searchOnline({ targets, includeClinical: true })),
+      names.map((targets) => searchOnline({ targets, includeClinical: true },{fetcher:direct,signal})),
     );
     const good = answers
       .filter((a) => a.status === "fulfilled")
@@ -112,75 +105,48 @@ async function query(kind, q) {
                   '(TITLE_ABS:"' +
                   n +
                   '" OR TITLE_ABS:"' +
-                  q.split("×")[i] +
+                  (targetSearchAliases(n).find(x=>x!==n.toLowerCase())||n) +
                   '")',
               )
               .join(" AND "),
           ),
       )
     ).resultList.result;
-  return regulatory(kind, q, json);
-}
-http
-  .createServer(async (req, res) => {
-    const send = (code, data, type = "application/json") => {
-      res.writeHead(code, {
-        "Content-Type": type + "; charset=utf-8",
-        "Cache-Control": "no-store",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Content-Security-Policy":
-          "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
-      });
-      res.end(data);
-    };
-    if (req.method !== "GET" || req.headers["sec-fetch-site"] === "cross-site")
-      return send(403, "{}");
-    const path = req.url === "/" ? "/index.html" : req.url;
-    if (assets.has(path))
-      return send(
-        200,
-        assets.get(path),
-        path.endsWith("js")
-          ? "text/javascript"
-          : path.endsWith("css")
-            ? "text/css"
-            : "text/html",
-      );
-    const m = path.match(
-      /^\/api\/(bio|drugs|papers|fda|ema|pdf)\?q=([^&]{1,130})$/,
+  let [name, id, page] = q.split("~"),
+    skip = Number(page) * 20;
+  let data;
+  try {
+    data = await json(
+      "https://api.fda.gov/drug/drugsfda.json?search=" +
+        encodeURIComponent(
+          'products.active_ingredients.name:"' +
+            name +
+            '"' +
+            (id ? " OR application_number:BLA" + id : ""),
+        ) +
+        "&limit=20&skip=" +
+        skip,
     );
-    if (!m) return send(404, "{}");
-    let q;
-    try {
-      q = decodeURIComponent(m[2]);
-    } catch {}
-    if (
-      !(
-        m[1] === "pdf"
-          ? /^[a-f0-9-]{36}$/
-          : m[1] === "ema"
-            ? /^[a-z0-9-]{2,60}$/
-            : m[1] === "fda"
-              ? /^[A-Za-z][A-Za-z0-9 -]{1,55}~(\d{6})?~\d{1,3}$/
-              : /^[A-Za-z0-9][A-Za-z0-9.-]{0,19}(×[A-Za-z0-9][A-Za-z0-9.-]{0,19}){0,2}$/
-      ).test(q || "")
-    )
-      return send(400, "{}");
-    if (active >= 16) return send(429, "{}");
-    active++;
-    try {
-      send(200, JSON.stringify(await query(m[1], q)));
-    } catch (e) {
-      send(
-        502,
-        JSON.stringify({
-          error: e.code || "provider_error",
-          status: e.details?.status || Number(e.message) || null,
-        }),
-      );
-    } finally {
-      active--;
-    }
-  })
-  .listen(Number(process.env.PORT || 8787), "127.0.0.1");
+  } catch (e) {
+    if (e.message === "404") return { rows: [], total: 0 };
+    throw e;
+  }
+  const rows = data.results.map((x) => ({
+    id: x.application_number,
+    name: [...new Set(x.products.map((y) => y.brand_name))].join(", "),
+    sub: x.submissions
+      .map((s) => ({
+        label: [
+          s.submission_type,
+          s.submission_number,
+          s.submission_status,
+          s.submission_status_date,
+        ].join(" · "),
+        docs: (s.application_docs || [])
+          .filter((d) => d.url)
+          .map((d) => doc(d.url, d.type)),
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label)),
+  }));
+return {rows,total:data.meta.results.total}
+}

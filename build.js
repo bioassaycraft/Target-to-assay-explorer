@@ -1,33 +1,8 @@
-import fs from "node:fs";
-const read = (f) => fs.readFileSync("src/" + f, "utf8");
-let js = "const example=" + read("example.json") + ";\n";
-for (const f of [
-  "target-aliases",
-  "target-match",
-  "catalog",
-  "search",
-  "evidence",
-]) {
-  const s = read(f + ".js"),
-    names = [...s.matchAll(/^export (?:const|class|function) (\w+)/gm)]
-      .map((m) => m[1])
-      .join(",");
-  js +=
-    "const {" +
-    names +
-    "}=(()=>{\n" +
-    s
-      .replace(/^import .*$/gm, (m) =>
-        m.includes(" as key")
-          ? "const key=targetNameKey,canonical=canonicalTargetKey;"
-          : "",
-      )
-      .replace(/^export /gm, "") +
-    "\nreturn {" +
-    names +
-    "}})();\n";
-}
-js += read("view.js");
+import fs from 'node:fs'
+import {buildSync} from 'esbuild'
+const read=f=>fs.readFileSync('src/'+f,'utf8')
+const js=buildSync({entryPoints:['src/view.js'],bundle:true,write:false,format:'iife',target:'es2022'}).outputFiles[0].text
+fs.mkdirSync('dist',{recursive:true})
 const html = read("index.html"),
   css = read("style.css");
 for (const [f, v] of Object.entries({

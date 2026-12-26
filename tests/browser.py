@@ -1,35 +1,35 @@
-import os,time
-from playwright.sync_api import sync_playwright
 from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROME'))
- t=b.new_page()
- errors=[]
+ opts={'executable_path':os.getenv('CHROME')}
+ if os.getenv('TEST_PROXY'):opts['proxy']={'server':os.environ['TEST_PROXY']}
+ b=p.chromium.launch(**opts)
+ t=b.new_page(ignore_https_errors=os.getenv('TEST_TLS_EXCEPTION')=='1')
+ errors=[];requests=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
- for url in [Path('Explorer.html').resolve().as_uri(),'http://127.0.0.1:8787/']:
-  t.goto(url)
-  print('initial',t.locator('.panel > button').count(),errors,flush=True)
-  assert t.locator('.panel > button').count()==4
-  for w,h in [(1366,768),(1920,1080),(390,844)]:
-   t.set_viewport_size({'width':w,'height':h})
-   t.fill('#q','CD20')
-   t.click('form button')
-   for i in range(4):
-    t.locator('nav button').nth(i).click()
-    assert t.evaluate('document.documentElement.scrollWidth')<=w
-    if i==0:
-     print(w,t.evaluate('[...document.querySelectorAll(".panel > button")].filter(x=>x.getBoundingClientRect().bottom<=innerHeight).length'),flush=True)
-     t.screenshot(path='/tmp/window%d.png'%w)
-   t.locator('nav button').first.click()
-  if url.startswith('http'):
-   t.set_viewport_size({'width':1366,'height':768})
-   t.wait_for_selector('text=已合并数据库候选',timeout=35000)
-   t.fill('#find','mosun')
-   t.click('#reg')
-   t.wait_for_selector('.eu .doc',timeout=30000)
-   t.wait_for_selector('.us .doc .doc',timeout=30000)
-   t.locator('.us .doc .doc button').first.click()
-   t.wait_for_selector('.hits',timeout=40000)
-   print(t.locator('.hits').first.inner_text()[:130])
- print(errors)
- assert not errors
+ t.on('request',lambda r:requests.append(r.url))
+ t.goto(Path('Explorer.html').resolve().as_uri())
+ assert not any(x.startswith('http') for x in requests)
+ def run(q):
+  t.fill('#q',q);t.click('form button')
+  t.wait_for_function("!document.querySelector('#sources').innerText.includes('查询中')",timeout=75000)
+  print(q,t.inner_text('#sources'),t.locator('[data-row]').count(),flush=True)
+ for w in [390,1366]:
+  t.set_viewport_size({'width':w,'height':790})
+  assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ t.context.set_offline(True);run('EGFR')
+ assert t.locator('[data-row]').count()==0
+ t.context.set_offline(False)
+ t.route('**/europepmc/**',lambda route:route.abort())
+ run('CD20')
+ assert '未取得数据' in t.inner_text('#sources') and '1 个蛋白' in t.inner_text('#sources')
+ t.unroute('**/europepmc/**')
+ t.fill('#find','mosun');t.click('#reg')
+ t.wait_for_selector('.us details',timeout=35000)
+ assert '761263' in t.inner_text('.us')
+ print('FDA BLA761263 OK',flush=True)
+ run('EGFR')
+ assert t.locator('[data-row]').count()>0
+ assert '15 篇' in t.inner_text('#sources')
+ assert not errors,errors
