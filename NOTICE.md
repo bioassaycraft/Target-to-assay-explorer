@@ -1,0 +1,1 @@
+数据示例来自 Open Targets、UniProt、Europe PMC、openFDA 及内置监管文档索引，保留来源链接。数据适用各来源条款，含 UniProt 与 Open Targets 的 CC BY 4.0 署名要求（https://creativecommons.org/licenses/by/4.0/）。本应用对结果筛选、合并并调整展示。文献题名及药品资料的权利归各权利人。未分发浏览器、Node 或测试工具。
