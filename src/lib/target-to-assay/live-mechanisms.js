@@ -530,7 +530,7 @@ export async function queryMechanisms(
       { targets: values, includeClinical: true },
       {
         fetcher,
-        signal: AbortSignal.any([signal, AbortSignal.timeout(7500)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(13000)]),
         resolvedTargets,
         discoveryTargets: identities.flatMap((identity) =>
           (identity.discoveryGenes || []).map((gene) => ({ ...gene, discoveryFor: identity.id })),
@@ -743,10 +743,10 @@ export async function queryMechanisms(
   normalizeDrugs();
   const [fdaReview, chemblReview] = await Promise.all([
     reviewFdaLabels(online.catalog.drugs, resolvedTargets, {
-      fetcher, signal: AbortSignal.any([signal, AbortSignal.timeout(4500)]),
+      fetcher, signal: AbortSignal.any([signal, AbortSignal.timeout(8500)]),
     }),
     reviewChemblDrugs(online.catalog.drugs, resolvedTargets, fetcher,
-      AbortSignal.any([signal, AbortSignal.timeout(4500)])).catch((error) => ({
+      AbortSignal.any([signal, AbortSignal.timeout(8500)])).catch((error) => ({
       ...providerIssue(error), queryType: "drug_mechanisms",
     })),
   ]);

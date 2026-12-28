@@ -436,7 +436,7 @@ export async function fetchFdaDocuments(
   const indexReviews = await Promise.all(indexes.slice(0, 4).map(async (doc) => {
     try {
       const result = await fetcher(doc.url, { redirect: "manual",
-        signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]) });
+        signal: AbortSignal.any([signal, AbortSignal.timeout(6500)]) });
       if (!result.ok || !/^text\/html\b/i.test(result.headers.get("Content-Type") || ""))
         throw new Error("unexpected_fda_index");
       const html = await readFdaIndex(result);
@@ -455,7 +455,7 @@ export async function fetchFdaDocuments(
     await Promise.all(batch.map(async (doc) => {
       try {
         const result = await fetcher(doc.url, { method: "HEAD", redirect: "manual",
-          signal: AbortSignal.any([signal, AbortSignal.timeout(2500)]) });
+          signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]) });
         if (result.ok && /^application\/pdf\b/i.test(result.headers.get("Content-Type") || "")) checked.push(doc);
         else validationFailures++;
       } catch {

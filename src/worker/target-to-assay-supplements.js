@@ -78,10 +78,10 @@ export async function handleSupplement(action, body, json, requestSignal, fetche
     return json({ error: { code: "rate_limited", source } }, 429, { "Retry-After": "3" });
   active[pool]++;
   try {
-    const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(12000)]);
+    const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(action==="fda-documents"?18000:12000)]);
     const result = await run(input, { signal, fetcher, withStatus: true });
-    const hasData = (result.rows || result.recordIds || []).length > 0;
-    const value = { ...result, source, state: result.validationFailures ? "partial" :
+    const hasData = [result.rows,result.recordIds,result.papers,result.pubmed?.recordIds,result.europe?.papers,result.openalex?.papers].some(items=>items?.length);
+    const value = { ...result, source, state: result.validationFailures || Object.keys(result.issues || {}).length ? "partial" :
       hasData ? "success_with_data" : "success_empty" };
     if (!result.validationFailures && !result.truncated && !result.developerSearchTruncated && !Object.keys(result.supplement?.issues || {}).length && !Object.keys(result.issues || {}).length && !signal.aborted && (result.xml?.length || result.pubmed?.xml?.length || 0) <= 512_000) {
       cache.set(key, { value, expires: Date.now() + 5 * 60_000 });

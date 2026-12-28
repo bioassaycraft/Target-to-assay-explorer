@@ -292,6 +292,7 @@ export const targetAssayCopy = {
       choose_target: "请确认具体靶点",
       too_many_targets: "最多 8 个不同靶点，每项不超过 100 字符。",
       upstream_unavailable: "在线数据源暂时不可用，请重试。",
+      platform_session: "平台会话失效或无权访问，请从平台重新打开应用。",
       network: "未能完成检索，请检查网络后重试。下方仍显示原有内容。",
     },
   },
@@ -592,6 +593,7 @@ export const targetAssayCopy = {
       choose_target: "Confirm the specific target",
       too_many_targets: "Use up to 8 targets, each at most 100 characters.",
       upstream_unavailable: "The online source is unavailable. Please retry.",
+      platform_session: "Reopen the app from the platform to refresh access.",
       network:
         "Search failed. Check your connection and retry. Your last successful results are retained.",
     },

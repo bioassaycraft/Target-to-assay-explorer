@@ -1,0 +1,10 @@
+# Merge into the platform Compose services. Join the same private network as its nginx.
+services:
+  explorer:
+    build:
+      context: ..
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    expose: ["8787"]

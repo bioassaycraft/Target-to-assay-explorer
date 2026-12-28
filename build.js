@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { gzipSync } from "node:zlib";
+
 import { parse, compileStyle, compileScript } from "@vue/compiler-sfc";
 import { build } from "esbuild";
 const css = [];
@@ -52,18 +52,12 @@ const res = await build({
     },
   ],
 });
-const pack = (data) => gzipSync(data, { level: 9 }).toString("base64");
-const pdf = (s) =>
-  pack(fs.readFileSync("node_modules/pdfjs-dist/build/pdf" + s + ".min.mjs"));
-fs.writeFileSync(
-  "Explorer.html",
-  `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Target-to-Assay Explorer</title><style>
-:root{--app-bg:#f6f7f9;--app-text:#18222e;--app-surface:white;--app-muted:#536273;--app-accent:#1263b8;--app-accent-soft:#edf5ff;--app-rule:#cdd5de;--app-rule-subtle:#dfe5eb;--app-focus:#458bde;--app-section:#f4f7fa;--app-card-shadow:0 1px 3px #14263806;--bc-panel-radius:14px}
+
+fs.mkdirSync("dist",{recursive:true})
+fs.writeFileSync("dist/app.css",`:root{--app-bg:#f6f7f9;--app-text:#18222e;--app-surface:white;--app-muted:#536273;--app-accent:#1263b8;--app-accent-soft:#edf5ff;--app-rule:#cdd5de;--app-rule-subtle:#dfe5eb;--app-focus:#458bde;--app-section:#f4f7fa;--app-card-shadow:0 1px 3px #14263806;--bc-panel-radius:14px}
 *{box-sizing:border-box}body{margin:0 0 40px;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--app-text)}button,textarea,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:var(--app-accent)}.ta-intro{display:flex;align-items:center;justify-content:space-between;gap:10px}.lang{border:0;background:none;color:var(--app-accent)}small{color:var(--app-muted)}@media(max-width:600px){:root{--bc-container-inline:20px}}
-${css.join("\n")}</style><div id="app">请使用新版 Chrome 或 Edge 打开</div><script>
-async function unpack(s){return new Response(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
-async function url(s){return URL.createObjectURL(new Blob([await unpack(s)],{type:"text/javascript"}))}
-let mod;window.pdfModule=()=>mod??=(async()=>{const pdf=await import(await url("${pdf("")}"));pdf.GlobalWorkerOptions.workerSrc=await url("${pdf(".worker")}");return pdf})()
-unpack("${pack(res.outputFiles[0].contents)}").then(code=>{const el=document.createElement("script");el.textContent=code;document.body.append(el)})
-</script><!-- ${fs.readFileSync("THIRD-PARTY.txt", "utf8").replaceAll("--", "- -")} --></html>`,
-);
+${css.join("\n")}`)
+fs.writeFileSync("dist/app.js",res.outputFiles[0].contents)
+for(const suffix of ["",".worker"])fs.copyFileSync("node_modules/pdfjs-dist/build/pdf"+suffix+".min.mjs","dist/pdf"+suffix+".js")
+fs.copyFileSync("THIRD-PARTY.txt","dist/THIRD-PARTY.txt")
+fs.writeFileSync("dist/index.html",`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="same-origin"><title>Target-to-Assay Explorer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./app.css"><script src="/ext-apps/_sdk/healsun-sdk.js"></script><script defer src="./app.js"></script></head><body><div id="app">正在加载…</div></body></html>`)

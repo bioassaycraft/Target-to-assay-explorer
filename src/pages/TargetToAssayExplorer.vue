@@ -7,8 +7,7 @@ import {
   ref,
   watch,
 } from "vue";
-import { queryMechanisms } from "../lib/target-to-assay/live-mechanisms.js";
-import { fetchEmaApprovals } from "../lib/target-to-assay/approval-records.js";
+import { queryMechanisms,fetchEmaApprovals } from "../lib/target-to-assay/supplement-client.js";
 import PdfReader from "../components/PdfReader.vue";
 const locale = ref("zh");
 
@@ -711,7 +710,7 @@ async function submit() {
   const request = new AbortController();
   const submittedText = input.value;
   controller = request;
-  const timeout = setTimeout(() => request.abort(), 27000);
+  const timeout = setTimeout(() => request.abort(), 42000);
   loading.value = true;
   error.value = null;
   try {

@@ -13,7 +13,8 @@ async function search(e) {
   let doc;
   try {
     if (file.size > 100 * 1024 ** 2) throw Error();
-    const pdf = await window.pdfModule();
+    const pdf = await import(new URL("./pdf.js",document.baseURI).href);
+    pdf.GlobalWorkerOptions.workerSrc=new URL("./pdf.worker.js",document.baseURI).href;
     doc = await pdf.getDocument({
       data: await file.arrayBuffer(),
       isEvalSupported: false,
