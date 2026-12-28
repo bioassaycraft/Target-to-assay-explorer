@@ -952,7 +952,7 @@ async function loadDocuments(drug) {
   <div class="target-assay-page">
     <main class="ta-container">
       <header class="ta-intro">
-        <h1>Target-to-Assay Explorer</h1>
+        <h1>Target Explorer</h1>
         <button class="lang" @click="locale = locale === 'zh' ? 'en' : 'zh'">
           {{ locale === "zh" ? "English" : "中文" }}
         </button>
