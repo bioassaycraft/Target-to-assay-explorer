@@ -1,4 +1,4 @@
-# Target-to-Assay Explorer · 1.0 RC5
+# Target-to-Assay Explorer · 1.0 RC5.1
 
 下载 Explorer.html 到本机，用新版 Chrome 或 Edge 打开。首屏为 CD3 × CD20 内置示例。点击检索后浏览器直接访问公开数据库，仅输入公开靶点名称。不要输入客户信息、项目编号或其他敏感内容。
 
@@ -7,3 +7,10 @@
 ## 构建
 
 使用 Node.js 22.13+，运行 npm install 和 npm run build。输出 Explorer.html 已内置运行库与示例，无需启动服务器。第三方许可见 THIRD-PARTY.txt。
+
+## 平台接入检查
+
+- 可将 Explorer.html 作为独立 HTTPS 静态页面发布。平台嵌入时核对 iframe 沙箱脚本权限、外链和平台身份验证。应用没有内置用户系统。
+- 构建输出包含内联脚本和样式，运行时解压后动态插入脚本。PDF 模块及 Worker 使用 blob URL。若平台 CSP 禁止，需改为独立同源 JS、CSS 与 Worker 文件，保留现有安全策略。
+- 浏览器直接访问外部数据源。上线前用实际平台域名检查出口、connect-src、CORS 和限流。受限来源可由 IT 建设固定目的地、限制参数和请求频率的同源接口。只发送公开检索词，避免转发平台 Cookie 或身份令牌。
+- 验收时分别记录示例、实时结果和来源状态。示例 CD3 × CD20 为 4 条完整匹配与 31 条补充候选，实时检索不设固定条数。检查窄屏候选入口、组合切换、监管资料外链和本地 PDF。

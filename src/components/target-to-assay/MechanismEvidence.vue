@@ -300,6 +300,7 @@ const queryTime = computed(() =>
             <p class="ta-target-type">
               {{ target.id === "CD3" ? copy.types.CD3 : copy.types[target.uniprotIds[0]] || copy.entity[target.entityType] }}
             </p>
+            <div class="ta-function-body">
             <p>
               {{
                 target.resolutionStatus === "resolved"
@@ -308,6 +309,7 @@ const queryTime = computed(() =>
               }}
             </p>
 <div v-if="target.id==='CD3'"><div v-for="[gene,chain,id,pair] in [['CD3D','δ','P04234','δε'],['CD3E','ε','P07766','δε / γε'],['CD3G','γ','P09693','γε'],['CD247','ζ','P20963','ζζ']]" :key="gene"><b>{{gene}} · {{chain}}</b> ({{pair}}) · <a :href="'https://www.uniprot.org/uniprotkb/'+id+'/entry'" target="_blank" rel="noreferrer">{{id}} ↗</a></div><a href="https://doi.org/10.1038/s41586-019-1537-0" target="_blank" rel="noreferrer">TCR–CD3 · Nature 2019 ↗</a></div>
+            </div>
           </div>
         </div>
       </section>
@@ -483,6 +485,7 @@ const queryTime = computed(() =>
   border: 1px solid var(--app-rule-subtle);
   border-radius: 8px;
 }
+.ta-function-body { display:grid; gap:var(--ta-language-gap); min-width:0; overflow-wrap:anywhere; }
 .ta-target-type { font-weight: 600; }
 @media (min-width: 661px) {
   .ta-function-card {

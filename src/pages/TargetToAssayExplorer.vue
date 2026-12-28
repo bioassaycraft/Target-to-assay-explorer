@@ -170,6 +170,13 @@ const discoveryFailed = computed(() =>
       ].includes(state),
   ),
 );
+const candidateSources = computed(() => ["Open Targets", "ChEMBL", "FDA"].map(name => {
+  const rows = mechanismResult.value?.sourceChecks?.[name] || [];
+  const states = [...new Set(rows.flatMap(row => [row.state, row.issue?.state]).filter(Boolean))];
+  if (!states.length) states.push("not_queried");
+  const status = states.map(state => c.value.mechanism.source[state] || state).join(" / ");
+  return name + " · " + status + (rows.some(row => row.truncated) ? (locale.value === "zh" ? "（截断）" : " (truncated)") : "");
+}));
 const additionalCandidates = computed(() => {
   const candidates = view.value.candidates;
   const labels = {
@@ -1114,6 +1121,10 @@ async function loadDocuments(drug) {
                 <h3>{{ c.mechanism.candidates }}</h3>
                 <span>{{ targetNames(active.targetIds) }}</span>
               </div>
+              <details v-if="!showingExample" class="candidate-coverage">
+                <summary>{{ locale==="zh" ? "本次检索来源状态" : "Search source status" }}</summary>
+                <p v-for="line in candidateSources" :key="line">{{line}}</p>
+              </details>
               <CandidateDrugTable
                 v-if="additionalCandidates.length"
                 :key="active.key + (mechanismResult?.retrievedAt || '')"
@@ -1125,7 +1136,7 @@ async function loadDocuments(drug) {
               <p v-else class="ta-empty">
                 {{
                   locale === "zh"
-                    ? "当前结果没有补充候选。"
+                    ? "当前组合未返回补充候选，请核对检索来源状态。"
                     : "No additional candidates in the current results."
                 }}
               </p>
@@ -2621,6 +2632,7 @@ details.ta-evidence {
   .ta-combinations,
   .ta-container :deep(.investigational-workspace .ta-combinations) {
     flex-direction: row;
+    flex-wrap: wrap;
     max-height: none;
     padding-bottom: 8px;
   }
@@ -2630,7 +2642,8 @@ details.ta-evidence {
   }
   .ta-combinations button,
   .ta-container :deep(.investigational-workspace .ta-combinations button) {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    max-width: 100%;
   }
   .ta-drugs,
   .ta-container :deep(.investigational-workspace .ta-drugs) {
