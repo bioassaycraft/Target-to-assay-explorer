@@ -32,13 +32,13 @@ const res = await build({
             genDefaultAs: "component",
           });
           for (const style of descriptor.styles)
-            css.push(
+            css.push([id,
               compileStyle({
                 id,
                 filename: path,
                 source: style.content,
                 scoped: style.scoped,
-              }).code,
+              }).code],
             );
           return {
             contents:
@@ -53,10 +53,12 @@ const res = await build({
   ],
 });
 
+const order=["targettoassayexplorer","bilingualmechanism","pdfreader","mechanismevidence","investigationaldrugs","candidatedrugtable"].map(x=>"data-v-"+x);
+css.sort(([a],[b])=>order.indexOf(a)-order.indexOf(b)||a.localeCompare(b));
 fs.mkdirSync("dist",{recursive:true})
 fs.writeFileSync("dist/app.css",`:root{--app-bg:#f6f7f9;--app-text:#18222e;--app-surface:white;--app-muted:#536273;--app-accent:#1263b8;--app-accent-soft:#edf5ff;--app-rule:#cdd5de;--app-rule-subtle:#dfe5eb;--app-focus:#458bde;--app-section:#f4f7fa;--app-card-shadow:0 1px 3px #14263806;--bc-panel-radius:14px}
 *{box-sizing:border-box}body{margin:0 0 40px;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--app-text)}button,textarea,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:var(--app-accent)}.ta-intro{display:flex;align-items:center;justify-content:space-between;gap:10px}.lang{border:0;background:none;color:var(--app-accent)}small{color:var(--app-muted)}@media(max-width:600px){:root{--bc-container-inline:20px}}
-${css.join("\n")}`)
+${css.map(pair=>pair[1]).join("\n")}`)
 fs.writeFileSync("dist/app.js",res.outputFiles[0].contents)
 for(const suffix of ["",".worker"])fs.copyFileSync("node_modules/pdfjs-dist/build/pdf"+suffix+".min.mjs","dist/pdf"+suffix+".js")
 fs.copyFileSync("THIRD-PARTY.txt","dist/THIRD-PARTY.txt")
