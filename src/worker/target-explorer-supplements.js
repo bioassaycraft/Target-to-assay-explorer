@@ -1,10 +1,10 @@
-import { fetchChemblIndications } from "../lib/target-to-assay/chembl.js";
-import { fetchFdaDocuments } from "../lib/target-to-assay/evidence.js";
-import { fetchAssayLiterature, fetchLiteratureAbstracts, fetchDrugPapers, fetchLiteratureSource } from "../lib/target-to-assay/literature.js";
-import { providerIssue } from "../lib/target-to-assay/provider-status.js";
-import { fetchDevelopmentProfile } from "../lib/target-to-assay/trials.js";
+import { fetchChemblIndications } from "../lib/target-explorer/chembl.js";
+import { fetchFdaDocuments } from "../lib/target-explorer/evidence.js";
+import { fetchAssayLiterature, fetchLiteratureAbstracts, fetchDrugPapers, fetchLiteratureSource } from "../lib/target-explorer/literature.js";
+import { providerIssue } from "../lib/target-explorer/provider-status.js";
+import { fetchDevelopmentProfile } from "../lib/target-explorer/trials.js";
 
-import { fetchInvestigationalProfile, fetchTrialCandidates } from "../lib/target-to-assay/investigational.js";
+import { fetchInvestigationalProfile, fetchTrialCandidates } from "../lib/target-explorer/investigational.js";
 
 const name = (value) => typeof value === "string" && /^[\p{L}\p{N}][\p{L}\p{N} .()/'’+,-]{0,139}$/u.test(value);
 const trialName = (value) => name(value) && !/["\\]/.test(value);

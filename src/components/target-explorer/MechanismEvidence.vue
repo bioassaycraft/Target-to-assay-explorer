@@ -1,14 +1,14 @@
 <script setup>
 import { computed } from "vue";
 import BilingualMechanism from "./BilingualMechanism.vue";
-import { pd1Blockade } from "../../lib/target-to-assay/presentation.js";
-import { expressionLayers, expressionName, formatExpression } from "../../lib/target-to-assay/expression-display.js";
+import { pd1Blockade } from "../../lib/target-explorer/presentation.js";
+import { expressionLayers, expressionName, formatExpression } from "../../lib/target-explorer/expression-display.js";
 import {
   bilingualMechanism,
   reviewedMechanism,
-} from "../../lib/target-to-assay/bilingual-mechanism.js";
-import { conditionName, drugDisplayName, ingredientKey } from "../../lib/target-to-assay/display.js";
-import { targetAssayCopy } from "../../i18n/target-to-assay.js";
+} from "../../lib/target-explorer/bilingual-mechanism.js";
+import { conditionName, drugDisplayName, ingredientKey } from "../../lib/target-explorer/display.js";
+import { targetExplorerCopy } from "../../i18n/target-explorer.js";
 
 const props = defineProps({
   result: { type: Object, default: null },
@@ -17,7 +17,7 @@ const props = defineProps({
   drugPresentation: { type: Object, required: true },
   matches: { type: Array, required: true },
 });
-const copy = computed(() => targetAssayCopy[props.locale].mechanism);
+const copy = computed(() => targetExplorerCopy[props.locale].mechanism);
 // These verified Reactome records are promoted only when the live mapping returns them.
 const preferredPathways = {
   PCSK9: ["R-HSA-8964038", "R-HSA-8866427"],
@@ -75,7 +75,7 @@ const examples = computed(() => {
   return [...supported.values()];
 });
 const summaryZh = new Map([
-  ["blinatumomab", targetAssayCopy.zh.drugCard.blinatumomab],
+  ["blinatumomab", targetExplorerCopy.zh.drugCard.blinatumomab],
   ["tarlatamab", "连接 T 细胞上的 CD3 与表达 DLL3 的靶细胞，引导 T 细胞杀伤靶细胞。"],
 ]);
 const reviewedSummary = (name) => summaryZh.get(ingredientKey(name));
@@ -102,7 +102,7 @@ const groups = computed(() => {
 });
 function matchLabel(row) {
   const match = matchById.value.get(row.drugId);
-  const labels = targetAssayCopy[props.locale];
+  const labels = targetExplorerCopy[props.locale];
   if (match?.matchType !== "direct") return labels.exactBadge;
   return match.reason === "additional_direct_targets" ? labels.directAdditionalTargets : "";
 }
@@ -127,7 +127,7 @@ const mechanismEntries = computed(() =>
     id: row.drugId,
     name: drugDisplayName(row.drugName),
     format: props.locale === "zh" && /^bispecific antibody$/i.test(row.molecularFormat) ? "双特异性抗体" : row.molecularFormat,
-    stage: targetAssayCopy[props.locale].drugCard.stages[summaryStage(row)] || props.stageLabel(summaryStage(row)),
+    stage: targetExplorerCopy[props.locale].drugCard.stages[summaryStage(row)] || props.stageLabel(summaryStage(row)),
     scope: row.targetIds.join(" × "),
     ...bilingualMechanism(
       row.drugName,

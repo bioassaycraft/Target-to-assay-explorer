@@ -7,36 +7,36 @@ import {
   ref,
   watch,
 } from "vue";
-import { queryMechanisms,fetchEmaApprovals } from "../lib/target-to-assay/supplement-client.js";
+import { queryMechanisms,fetchEmaApprovals } from "../lib/target-explorer/supplement-client.js";
 import PdfReader from "../components/PdfReader.vue";
 const locale = ref("zh");
 
 import { animateElement, getPanelEnterKeyframes } from "../utils/motion.js";
-import { searchDrugs } from "../lib/target-to-assay/search.js";
-import InvestigationalDrugs from "../components/target-to-assay/InvestigationalDrugs.vue";
-import MechanismEvidence from "../components/target-to-assay/MechanismEvidence.vue";
+import { searchDrugs } from "../lib/target-explorer/search.js";
+import InvestigationalDrugs from "../components/target-explorer/InvestigationalDrugs.vue";
+import MechanismEvidence from "../components/target-explorer/MechanismEvidence.vue";
 import {
   nciDrugLink,
   targetSourceLinks,
-} from "../lib/target-to-assay/external-links.js";
-import CandidateDrugTable from "../components/target-to-assay/CandidateDrugTable.vue";
-import BilingualMechanism from "../components/target-to-assay/BilingualMechanism.vue";
+} from "../lib/target-explorer/external-links.js";
+import CandidateDrugTable from "../components/target-explorer/CandidateDrugTable.vue";
+import BilingualMechanism from "../components/target-explorer/BilingualMechanism.vue";
 import {
   bilingualMechanism,
   reviewedMechanism,
-} from "../lib/target-to-assay/bilingual-mechanism.js";
+} from "../lib/target-explorer/bilingual-mechanism.js";
 import {
   approvalMilestones,
   evidenceFor,
-} from "../lib/target-to-assay/evidence.js";
+} from "../lib/target-explorer/evidence.js";
 import {
   reviewedFdaRecord,
   validApprovalDate,
-} from "../lib/target-to-assay/approval-records.js";
+} from "../lib/target-explorer/approval-records.js";
 import {
   rankMatches,
   researchProfile,
-} from "../lib/target-to-assay/research.js";
+} from "../lib/target-explorer/research.js";
 import {
   candidateView,
   explorerView,
@@ -45,13 +45,13 @@ import {
   regulatorGroups,
   uniqueIndications,
   visibleReviewDocuments,
-} from "../lib/target-to-assay/presentation.js";
+} from "../lib/target-explorer/presentation.js";
 import {
   displayAssayLiterature,
   literatureSearchUrl,
   literatureTerm,
-} from "../lib/target-to-assay/literature.js";
-import { loadSupplement } from "../lib/target-to-assay/supplement-client.js";
+} from "../lib/target-explorer/literature.js";
+import { loadSupplement } from "../lib/target-explorer/supplement-client.js";
 import {
   conditionName,
   ingredientKey,
@@ -59,11 +59,11 @@ import {
   drugDisplayName,
   drugHeadingName,
   chineseDrugName,
-} from "../lib/target-to-assay/display.js";
-import example from "../lib/target-to-assay/example-cd3-cd20.json";
-import { targetAssayCopy } from "../i18n/target-to-assay.js";
+} from "../lib/target-explorer/display.js";
+import example from "../lib/target-explorer/example-cd3-cd20.json";
+import { targetExplorerCopy } from "../i18n/target-explorer.js";
 
-const c = computed(() => targetAssayCopy[locale.value]);
+const c = computed(() => targetExplorerCopy[locale.value]);
 
 const targetQuery = ref(
   example.discovery.resolvedTargets
@@ -478,7 +478,7 @@ watch(
 );
 
 function drugMechanism(drug, details) {
-  const card = targetAssayCopy.zh.drugCard;
+  const card = targetExplorerCopy.zh.drugCard;
   const translations = {
     BLA761142: card.inebilizumab,
     BLA761163: card.tafasitamab,
@@ -505,9 +505,9 @@ function drugMechanism(drug, details) {
   const row = rows?.find((row) => row.completeTargetSet) || rows?.[0];
   const original =
     details.type === "car_t" && details.reviewed
-      ? targetAssayCopy.en.drugCard.cd19CarT
+      ? targetExplorerCopy.en.drugCard.cd19CarT
       : details.isZynlonta
-        ? targetAssayCopy.en.drugCard.zynlonta
+        ? targetExplorerCopy.en.drugCard.zynlonta
         : row?.mechanismDescription || drug.mechanisms?.[0];
   return bilingualMechanism(drug.name, original, row?.sources[0], zh);
 }
@@ -949,7 +949,7 @@ async function loadDocuments(drug) {
 </script>
 
 <template>
-  <div class="target-assay-page">
+  <div class="target-explorer-page">
     <main class="ta-container">
       <header class="ta-intro">
         <h1>Target Explorer</h1>
@@ -1834,7 +1834,7 @@ async function loadDocuments(drug) {
   </div>
 </template>
 <style scoped>
-.target-assay-page {
+.target-explorer-page {
   --paper: var(--app-bg);
   --ink: var(--app-text);
   --muted: var(--app-muted);

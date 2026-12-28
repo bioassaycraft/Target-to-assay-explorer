@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
-import { bilingualMechanism } from "../../lib/target-to-assay/bilingual-mechanism.js";
-import { drugDisplayName } from "../../lib/target-to-assay/display.js";
+import { bilingualMechanism } from "../../lib/target-explorer/bilingual-mechanism.js";
+import { drugDisplayName } from "../../lib/target-explorer/display.js";
 import BilingualMechanism from "./BilingualMechanism.vue";
 
 const props = defineProps({

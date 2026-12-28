@@ -1,4 +1,4 @@
-export const targetAssayCopy = {
+export const targetExplorerCopy = {
   zh: {
     drugCard: {
       types: { monoclonal: "单克隆抗体", bispecific: "双特异性抗体", trispecific: "三特异性抗体", car_t: "CAR-T / 细胞治疗", sirna: "siRNA", adc: "ADC", other: "其他或类型待核实" },

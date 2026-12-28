@@ -1,11 +1,11 @@
 <script setup>
-import { bilingualMechanism } from "../../lib/target-to-assay/bilingual-mechanism.js";
-import { summarizeDeveloper } from "../../lib/target-to-assay/developer-evidence.js";
+import { bilingualMechanism } from "../../lib/target-explorer/bilingual-mechanism.js";
+import { summarizeDeveloper } from "../../lib/target-explorer/developer-evidence.js";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { activeSingleDrugPhase, investigationalGroups, rankClinicalStudies, rankInvestigational, investigationalView } from "../../lib/target-to-assay/investigational.js";
-import { chemblIdentity, reviewedInvestigationalSource } from "../../lib/target-to-assay/investigational-sources.js";
-import { loadSupplement } from "../../lib/target-to-assay/supplement-client.js";
-import { drugDisplayName } from "../../lib/target-to-assay/display.js";
+import { activeSingleDrugPhase, investigationalGroups, rankClinicalStudies, rankInvestigational, investigationalView } from "../../lib/target-explorer/investigational.js";
+import { chemblIdentity, reviewedInvestigationalSource } from "../../lib/target-explorer/investigational-sources.js";
+import { loadSupplement } from "../../lib/target-explorer/supplement-client.js";
+import { drugDisplayName } from "../../lib/target-explorer/display.js";
 import { animateElement, getPanelEnterKeyframes } from "../../utils/motion.js";
 
 const props = defineProps({

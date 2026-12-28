@@ -53,7 +53,7 @@ const res = await build({
   ],
 });
 
-const order=["targettoassayexplorer","bilingualmechanism","pdfreader","mechanismevidence","investigationaldrugs","candidatedrugtable"].map(x=>"data-v-"+x);
+const order=["targetexplorer","bilingualmechanism","pdfreader","mechanismevidence","investigationaldrugs","candidatedrugtable"].map(x=>"data-v-"+x);
 css.sort(([a],[b])=>order.indexOf(a)-order.indexOf(b)||a.localeCompare(b));
 fs.mkdirSync("dist",{recursive:true})
 fs.writeFileSync("dist/app.css",`:root{--app-bg:#f6f7f9;--app-text:#18222e;--app-surface:white;--app-muted:#536273;--app-accent:#1263b8;--app-accent-soft:#edf5ff;--app-rule:#cdd5de;--app-rule-subtle:#dfe5eb;--app-focus:#458bde;--app-section:#f4f7fa;--app-card-shadow:0 1px 3px #14263806;--bc-panel-radius:14px}

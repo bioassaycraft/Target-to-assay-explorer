@@ -1,4 +1,4 @@
-# Target Explorer 1.0 RC6
+# Target Explorer 1.0
 
 企业平台集成候选版。前端静态包由平台托管，查询由私网 Node.js 服务发起。只输入公开靶点或通用药物名称。不得输入项目编号、客户名称和未公开分子信息。结果仅供调研，核对原始证据后再作判断。
 
@@ -10,10 +10,10 @@
 
 ## 部署顺序
 
-1. 在平台注册独立应用，显示名称为 Target Explorer，应用编码为 target-assay，设为非公开，分配维护人和查看人员。不得复用其他应用编码。确认平台会在 iframe 打开前为该应用建立会话。
+1. 在平台注册独立应用，显示名称为 Target Explorer，应用编码为 target-explorer，设为非公开，分配维护人和查看人员。不得复用其他应用编码。确认平台会在 iframe 打开前为该应用建立会话。
 2. 启动检索服务。deploy/service.yaml 是 Compose 合并示例。合并时将 build.context 改为源码根目录实际路径。服务与平台 Nginx 加入同一受控网络，禁止发布宿主机端口。检查服务内 GET /health 为 ok。健康检查只代表进程可用。
 3. 在平台 Nginx 的 server 块内引入 deploy/explorer.conf。确认已有 /_ext_app_auth 子请求及静态应用规则。使用 nginx -t 后再 reload。若改应用编码，同步修改路径和平台注册项。请按公司策略配置入口限流，禁止通过其他公网路径访问服务。
-4. 通过应用发布入口上传前端 ZIP。平台入口为 /ext-apps/target-assay/index.html。浏览器相对请求 ./api/，由平台校验应用权限后转到私网 /api/v1/target-to-assay/。不要直接在本机打开 HTML 验收。
+4. 通过应用发布入口上传前端 ZIP。平台入口为 /ext-apps/target-explorer/index.html。浏览器相对请求 ./api/，由平台校验应用权限后转到私网 /api/v1/target-explorer/。不要直接在本机打开 HTML 验收。
 5. 用无会话、未授权、已授权三个账号场景验证页面和 API。再按交付包验收说明核对。升级后刷新缓存，静态资源按平台策略可能缓存 300 秒。
 6. 回滚时先暂停入口，恢复上一组匹配的静态包、代理配置和服务镜像。首次部署可禁用应用并移除新增路由，完成配置检查及 reload 后下线服务。不要删除平台账号、业务数据或共享鉴权路径。
 

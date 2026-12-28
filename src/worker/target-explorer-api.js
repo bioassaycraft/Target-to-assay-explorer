@@ -1,19 +1,19 @@
-import { handleSupplement, supplementActions } from "./target-to-assay-supplements.js";
-import { fetchEmaApprovals } from "../lib/target-to-assay/approval-records.js";
-import { queryMechanisms } from "../lib/target-to-assay/live-mechanisms.js";
-import { researchGroups } from "../lib/target-to-assay/research.js";
-import { SearchError, searchDrugs } from "../lib/target-to-assay/search.js";
+import { handleSupplement, supplementActions } from "./target-explorer-supplements.js";
+import { fetchEmaApprovals } from "../lib/target-explorer/approval-records.js";
+import { queryMechanisms } from "../lib/target-explorer/live-mechanisms.js";
+import { researchGroups } from "../lib/target-explorer/research.js";
+import { SearchError, searchDrugs } from "../lib/target-explorer/search.js";
 let inFlightMechanismQueries = 0;
 let inFlightInvestigationalQueries = 0;
 const discoveryCache = new Map();
-const prefix = "/api/v1/target-to-assay/";
+const prefix = "/api/v1/target-explorer/";
 const json = (value, status = 200, extra = {}) =>
   Response.json(value, {
     status,
     headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra },
   });
 
-export async function handleTargetToAssay(request, env = {}) {
+export async function handleTargetExplorer(request, env = {}) {
   const path = new URL(request.url).pathname;
   const action = path.slice(prefix.length);
   const expected = ["mechanisms", "investigational-discovery", "ema-approvals",  ...supplementActions].includes(action) ? "POST" : "GET";

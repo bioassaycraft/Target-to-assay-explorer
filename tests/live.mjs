@@ -1,13 +1,13 @@
 // Explicit network check against the private service from its own network namespace.
 import assert from 'node:assert/strict'
-import {searchDrugs} from '../src/lib/target-to-assay/search.js'
-import {explorerView} from '../src/lib/target-to-assay/presentation.js'
+import {searchDrugs} from '../src/lib/target-explorer/search.js'
+import {explorerView} from '../src/lib/target-explorer/presentation.js'
 for(const [action,body] of Object.entries({
  mechanisms:{targets:'CD3, CD20'},'ema-approvals':{names:['epcoritamab']},
  'fda-documents':{name:'epcoritamab-bysp',brand:'Epkinly'},
  'assay-literature':{term:'("CD3"[Title/Abstract]) AND ("CD20"[Title/Abstract])',drugs:[]}
 })){
- const r=await fetch('http://127.0.0.1:8787/api/v1/target-to-assay/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(43000)})
+ const r=await fetch('http://127.0.0.1:8787/api/v1/target-explorer/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(43000)})
  console.log(action,r.status)
  if(!r.ok){process.exitCode=1;continue}
  const x=await r.json()

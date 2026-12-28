@@ -1,5 +1,5 @@
 import http from 'node:http'
-import {handleTargetToAssay} from './src/worker/target-to-assay-api.js'
+import {handleTargetExplorer} from './src/worker/target-explorer-api.js'
 const hosts=new Set('api-evsrest.nci.nih.gov api.fda.gov api.openalex.org api.platform.opentargets.org clinicaltrials.gov europepmc.org eutils.ncbi.nlm.nih.gov reactome.org rest.genenames.org rest.uniprot.org www.accessdata.fda.gov www.ebi.ac.uk www.ema.europa.eu www.proteinatlas.org'.split(' '))
 const upstream=globalThis.fetch
 globalThis.fetch=async(input,init={})=>{
@@ -24,14 +24,14 @@ let active=0
 const server=http.createServer(async(req,res)=>{
  const fail=status=>res.writeHead(status,{'Content-Type':'application/json'}).end(JSON.stringify({error:{code:'gateway'}}))
  if(req.url==='/health'&&req.method==='GET')return res.end('ok')
- if(!/^\/api\/v1\/target-to-assay\/[a-z-]+$/.test(req.url))return fail(404)
+ if(!/^\/api\/v1\/target-explorer\/[a-z-]+$/.test(req.url))return fail(404)
  if(req.method!=='POST')return fail(405)
  if(active>=20)return fail(429)
  active++
  const stop=new AbortController()
  res.on('close',()=>{if(!res.writableEnded)stop.abort()})
  try{
- const result=await handleTargetToAssay(new Request('http://localhost'+req.url,{method:'POST',headers:{'content-type':req.headers['content-type']||''},body:req,duplex:'half',signal:AbortSignal.any([stop.signal,AbortSignal.timeout(39000)])}))
+ const result=await handleTargetExplorer(new Request('http://localhost'+req.url,{method:'POST',headers:{'content-type':req.headers['content-type']||''},body:req,duplex:'half',signal:AbortSignal.any([stop.signal,AbortSignal.timeout(39000)])}))
  const data=Buffer.from(await result.arrayBuffer())
  res.writeHead(result.status,Object.fromEntries(result.headers)).end(data)
  }catch{if(!res.destroyed)fail(502)}finally{active--}
